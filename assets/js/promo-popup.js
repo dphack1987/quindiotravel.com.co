@@ -65,7 +65,7 @@
         if (recentlyDismissed()) return;
 
         var path = window.location.pathname;
-        if (path.indexOf('planes-especiales-diciembre-2026.html') !== -1 || path.indexOf('promo-noviembre-2026.html') !== -1) return;
+        if (path.indexOf('planes-especiales-diciembre-2026.html') !== -1 || path.indexOf('promo-noviembre-2026.html') !== -1 || path.indexOf('promo-diciembre-2026.html') !== -1) return;
         if (path.indexOf('promo-octubre-2026.html') !== -1) return;
 
         document.body.insertAdjacentHTML('beforeend', buildMarkup());
