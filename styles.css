@@ -10492,18 +10492,47 @@ section.hotel-hero {
 }
 
 .experiencia-card {
-    height: 200px;
+    height: 170px;
     border-radius: var(--radius-lg);
 }
 
 /* Hero: contenido interior más compacto sin perder nada */
+.hero {
+    padding: clamp(36px, 6vw, 80px) 20px;
+}
+
+.hero-content h1 {
+    margin-bottom: 10px;
+}
+
+.hero-subtitle {
+    margin-bottom: 12px;
+}
+
 .hero-steps {
-    margin: 14px 0 20px;
+    margin: 12px 0 16px;
     gap: 8px;
 }
 
+.hero-step {
+    padding: 10px 14px;
+    min-width: 160px;
+}
+
+.hero-buttons {
+    margin-top: 0.5rem;
+}
+
 .hero-destinations {
-    margin: 10px 0;
+    margin: 6px 0;
+}
+
+.hero-quote {
+    margin: 10px auto;
+}
+
+.hero-social-proof {
+    margin-top: 10px;
 }
 
 /* Índice de acceso rápido bajo el hero */
@@ -10550,6 +10579,16 @@ section.hotel-hero {
 .home-quicknav a.qt-quicknav-wa {
     border-color: var(--whatsapp-verde);
     color: #0d7a44;
+}
+
+/* Botón flotante "Cotizar Rápido": compacto en móvil y por encima de la barra sticky */
+@media (max-width: 768px) {
+    #quote-button {
+        padding: 8px 13px !important;
+        font-size: 0.78rem !important;
+        bottom: 78px !important;
+        right: 10px !important;
+    }
 }
 
 /* Secciones secundarias del home colapsadas (el contenido sigue en el DOM) */

@@ -80,18 +80,18 @@
                 right: 20px;
                 background: linear-gradient(135deg, #2E5A36 0%, #1a3a1f 100%);
                 color: white;
-                padding: 15px 25px;
+                padding: 10px 16px;
                 border-radius: 50px;
                 border: none;
                 cursor: pointer;
                 font-weight: 700;
-                font-size: 0.95rem;
+                font-size: 0.85rem;
                 box-shadow: 0 4px 15px rgba(46, 90, 54, 0.4);
                 z-index: 9998;
                 transition: all 0.3s ease;
                 display: flex;
                 align-items: center;
-                gap: 8px;
+                gap: 6px;
             `;
 
             floatingButton.onmouseover = function() {
