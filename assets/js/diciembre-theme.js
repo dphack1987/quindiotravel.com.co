@@ -40,6 +40,15 @@
         document.body.appendChild(capa);
     }
 
+    // --- Guirnalda de luces superior ---
+    function crearLuces() {
+        if (document.querySelector('.qt-luces')) return;
+        var luces = document.createElement('div');
+        luces.className = 'qt-luces';
+        luces.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(luces);
+    }
+
     // --- Pill ---
     function crearPill() {
         var pill = document.createElement('div');
@@ -65,7 +74,9 @@
     }
 
     function init() {
+        document.documentElement.classList.add('qt-xmas-on');
         crearNieve();
+        crearLuces();
         crearPill();
     }
 

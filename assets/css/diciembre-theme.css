@@ -153,3 +153,84 @@
         display: none;
     }
 }
+
+/* ============================================
+   MODO NAVIDEÑO ACOGEDOR - capa adicional
+   Activada por diciembre-theme.js (html.qt-xmas-on).
+   Todo es decorativo: pointer-events none, sin mover layout.
+   ============================================ */
+
+/* --- Guirnalda de luces superior --- */
+.qt-luces {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 10px;
+    z-index: 9997;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle, #ffd97a 0 2.5px, transparent 3px),
+        radial-gradient(circle, #e63946 0 2.5px, transparent 3px),
+        radial-gradient(circle, #80ed99 0 2.5px, transparent 3px);
+    background-size: 56px 10px, 56px 10px, 56px 10px;
+    background-position: 0 1px, 18px 1px, 37px 1px;
+    background-repeat: repeat-x;
+    box-shadow: 0 2px 14px rgba(255, 217, 122, 0.35);
+    animation: qt-luces-parpadeo 3.2s ease-in-out infinite;
+}
+
+@keyframes qt-luces-parpadeo {
+    0%, 100% { opacity: 0.85; }
+    50% { opacity: 1; }
+}
+
+/* --- Acentos cálidos de temporada --- */
+.qt-xmas-on h1,
+.qt-xmas-on h2 {
+    text-shadow: 0 1px 0 rgba(217, 164, 65, 0.28);
+}
+
+.qt-xmas-on header {
+    border-bottom: 1px solid rgba(217, 164, 65, 0.35);
+}
+
+.qt-xmas-on footer {
+    border-top: 3px solid;
+    border-image: linear-gradient(90deg, #1b4332, #9d174d, #d9a441) 1;
+}
+
+.qt-xmas-on .plan-card:hover,
+.qt-xmas-on .hotel-card:hover,
+.qt-xmas-on .blog-card:hover {
+    border-color: rgba(217, 164, 65, 0.55);
+    box-shadow: 0 18px 40px rgba(157, 23, 77, 0.12);
+}
+
+.qt-xmas-on a[href*="wa.me"]:hover,
+.qt-xmas-on a[href^="tel:"]:hover {
+    box-shadow: 0 10px 26px rgba(255, 217, 122, 0.4);
+}
+
+/* --- Ajustes móviles --- */
+@media (max-width: 600px) {
+    .qt-luces {
+        height: 8px;
+        background-size: 44px 8px, 44px 8px, 44px 8px;
+        background-position: 0 1px, 14px 1px, 29px 1px;
+    }
+}
+
+/* Si la página tiene barra sticky de contacto, subir el pill navideño */
+@media (max-width: 768px) {
+    body:has(.qt-sticky-cta) .qt-diciembre-pill {
+        bottom: 84px;
+    }
+}
+
+/* Accesibilidad: guirnalda estática con movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+    .qt-luces {
+        animation: none;
+    }
+}
