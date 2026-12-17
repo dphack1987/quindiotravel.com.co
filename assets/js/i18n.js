@@ -12,6 +12,7 @@
         { code: 'en', label: '\u{1F1FA}\u{1F1F8} English', gt: 'en' },
         { code: 'pt', label: '\u{1F1E7}\u{1F1F7} Portugu\u00EAs', gt: 'pt' },
         { code: 'fr', label: '\u{1F1EB}\u{1F1F7} Fran\u00E7ais', gt: 'fr' },
+        { code: 'de', label: '\u{1F1E9}\u{1F1EA} Deutsch', gt: 'de' },
         { code: 'ru', label: '\u{1F1F7}\u{1F1FA} \u0420\u0443\u0441\u0441\u043A\u0438\u0439', gt: 'ru' },
         { code: 'zh', label: '\u{1F1E8}\u{1F1F3} \u4E2D\u6587', gt: 'zh-CN' }
     ];
@@ -38,7 +39,7 @@
         var raw = String(document.documentElement.getAttribute('lang') || 'es').toLowerCase();
         if (raw.indexOf('zh') === 0) return 'zh-CN';
         var base = raw.split('-')[0];
-        return ['es', 'en', 'pt', 'fr', 'ru'].indexOf(base) !== -1 ? base : 'es';
+        return ['es', 'en', 'pt', 'fr', 'de', 'ru'].indexOf(base) !== -1 ? base : 'es';
     }
 
     function pageLangCode() {
@@ -166,7 +167,7 @@
             /* global google */
             new google.translate.TranslateElement({
                 pageLanguage: pageLangGt(),
-                includedLanguages: 'es,en,pt,fr,ru,zh-CN',
+                includedLanguages: 'es,en,pt,fr,de,ru,zh-CN',
                 autoDisplay: false
             }, CONTAINER_ID);
 
