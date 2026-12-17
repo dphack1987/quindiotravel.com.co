@@ -13,7 +13,7 @@
     --gris-claro: #F4F6F4;
     --texto-oscuro: #2C3E35;
     --naranja-brillante: #FF8C42;
-    --azul-profundo: #4A90E2;
+    --azul-profundo: #4A90E2; /* DEPRECADO: solo estados semánticos */
     --vip-gold: #D4AF37;
 }
 
