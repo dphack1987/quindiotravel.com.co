@@ -10670,3 +10670,14 @@ section.hotel-hero {
     background: var(--verde-cafe, #2E5A36);
     color: var(--blanco, #fff);
 }
+
+/* Service cards: 2 por vista para reducir scroll */
+.experiencias-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px}
+.experiencia-card{height:160px !important}
+@media (max-width: 480px){
+  .experiencias-grid{gap:8px !important}
+  .experiencia-card{height:138px !important}
+  .experiencia-texto{padding:10px !important}
+  .experiencia-texto h3{font-size:.92rem !important;line-height:1.2}
+  .experiencia-texto p{font-size:.72rem !important;line-height:1.3}
+}
