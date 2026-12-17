@@ -7,6 +7,12 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://quindiotravel.com.co/pago.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://quindiotravel.com.co/blog.html</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>

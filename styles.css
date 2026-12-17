@@ -402,6 +402,116 @@
    ============================================================ */
 
 /* ============================================================
+   BARRA STICKY DE CONTACTO MÓVIL
+   Solo visible en móvil. No reemplaza ningún botón existente:
+   los flotantes se elevan para no quedar tapados por la barra.
+   ============================================================ */
+.qt-sticky-cta {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .qt-sticky-cta {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: var(--z-sticky);
+        display: flex;
+        gap: 8px;
+        padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+        background: rgba(255, 255, 255, 0.97);
+        box-shadow: 0 -8px 24px rgba(18, 31, 23, 0.14);
+    }
+
+    .qt-sticky-cta a {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 11px 6px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-decoration: none;
+        color: #fff;
+    }
+
+    .qt-sticky-cta .qt-sticky-pay { background: var(--verde-cafe); }
+    .qt-sticky-cta .qt-sticky-wa { background: var(--whatsapp-verde); }
+    .qt-sticky-cta .qt-sticky-call { background: #1d3f27; }
+
+    /* Elevar flotantes existentes para que la barra no los tape */
+    .whatsapp-float { bottom: 92px !important; }
+    .qt-lang-pill { bottom: 92px !important; }
+}
+
+/* ============================================================
+   BLOQUE DE PAGO NEQUI
+   ============================================================ */
+.qt-pay-card {
+    max-width: 560px;
+    margin: 24px auto;
+    padding: 28px;
+    border-radius: var(--radius-lg);
+    background: var(--blanco);
+    box-shadow: var(--shadow-md);
+    text-align: center;
+}
+
+.qt-pay-number {
+    display: inline-block;
+    margin: 10px 0;
+    padding: 12px 22px;
+    border-radius: var(--radius-pill);
+    background: var(--verde-cafe);
+    color: var(--blanco);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.qt-pay-steps {
+    text-align: left;
+    margin: 18px 0;
+    padding-left: 22px;
+    line-height: 1.8;
+}
+
+.qt-pay-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 14px;
+}
+
+.qt-pay-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--blanco);
+}
+
+.qt-pay-actions .qt-pay-wa { background: var(--whatsapp-verde); }
+.qt-pay-actions .qt-pay-call { background: var(--verde-cafe); }
+
+.qt-pay-note {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    background: var(--gris-claro);
+    font-size: 0.9rem;
+    color: var(--texto-oscuro);
+    text-align: left;
+}
+
+/* ============================================================
    ENRIQUECIMIENTO VISUAL HOME - CAPA NO DESTRUCTIVA
    ============================================================ */
 
