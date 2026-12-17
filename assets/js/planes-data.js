@@ -359,7 +359,7 @@ function renderizarPlanes(filtroDuracion = "all", filtroAtractivo = "all", conte
         </div>
         <div class="plan-price-from">
           <span class="price-from-label">Desde</span>
-          <span class="price-from-value">$${precioDesde.toLocaleString('es-CO')}</span>
+          <span class="price-from-value" data-price-cop="${precioDesde}">${precioDesde.toLocaleString('es-CO')}</span>
           <span class="price-from-unit">/persona</span>
         </div>
         <div class="plan-urgency-service">
@@ -425,11 +425,11 @@ function renderizarPlanes(filtroDuracion = "all", filtroAtractivo = "all", conte
         <div class="plan-pricing-enhanced">
           <div class="price-item-enhanced">
             <span class="price-label-enhanced">Sin transporte (Cuádruple)</span>
-            <span class="price-value-enhanced">$${plan.precioSinTransporte.toLocaleString('es-CO')}</span>
+            <span class="price-value-enhanced" data-price-cop="${plan.precioSinTransporte}">${plan.precioSinTransporte.toLocaleString('es-CO')}</span>
           </div>
           <div class="price-item-enhanced featured">
             <span class="price-label-enhanced"><i class="fas fa-shuttle-van"></i> Transporte interno (Cuádruple)</span>
-            <span class="price-value-enhanced">$${plan.precioConTransporte.toLocaleString('es-CO')}</span>
+            <span class="price-value-enhanced" data-price-cop="${plan.precioConTransporte}">${plan.precioConTransporte.toLocaleString('es-CO')}</span>
           </div>
         </div>
       </div>

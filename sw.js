@@ -4,7 +4,7 @@
  * v3 — Corregido: eliminado handler fetch duplicado y activate duplicado
  */
 
-const CACHE_VERSION = 'v4';
+const CACHE_VERSION = 'v5';
 const STATIC_CACHE = `quindio-static-${CACHE_VERSION}`;
 const DYNAMIC_CACHE = `quindio-dynamic-${CACHE_VERSION}`;
 const IMAGE_CACHE = `quindio-images-${CACHE_VERSION}`;
@@ -16,6 +16,7 @@ const STATIC_URLS = [
   '/styles.css',
   '/assets/css/critical.min.css',
   '/assets/js/planes-data.js',
+  '/assets/js/currency.js',
   '/assets/js/atractivos-data.js',
   '/logo_quindio_travel.png',
   '/favicon.ico',

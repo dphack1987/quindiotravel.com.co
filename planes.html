@@ -61,6 +61,7 @@
     <script src="assets/js/atractivos-data.js"></script>
     
     <!-- Script de datos de planes -->
+    <script src="assets/js/currency.js"></script>
     <script src="assets/js/planes-data.js"></script>
     
     <!-- Script de cotizador -->
@@ -1022,7 +1023,7 @@
                             </div>
                             <div class="plan-price-from">
                               <span class="price-from-label">Desde</span>
-                              <span class="price-from-value">$${precioDesde.toLocaleString('es-CO')}</span>
+                              <span class="price-from-value" data-price-cop="${precioDesde}">$${precioDesde.toLocaleString('es-CO')}</span>
                               <span class="price-from-unit">/persona</span>
                             </div>
                             ${disponibilidad <= 4 ? `

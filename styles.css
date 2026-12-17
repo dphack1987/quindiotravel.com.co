@@ -40,9 +40,7 @@
     transition: transform 0.6s ease;
 }
 
-.home-season-promo:hover .home-season-promo__visual img {
-    transform: scale(1.035);
-}
+
 
 .home-season-promo__ribbon {
     position: absolute;
@@ -1204,7 +1202,7 @@ input[type="button"],
 }
 
 .experiencia-card:hover {
-    transform: translateY(-8px) scale(1.01);
+    transform: translateY(-4px);
 }
 
 .experiencia-texto {
@@ -1495,7 +1493,7 @@ body {
 }
 
 .btn-whatsapp-icon:hover {
-    transform: translateY(-2px) scale(1.04);
+    transform: translateY(-2px);
     box-shadow: 0 12px 24px rgba(37, 211, 102, 0.24);
 }
 
@@ -1544,7 +1542,6 @@ body {
 }
 
 .whatsapp-float-btn:hover {
-    transform: scale(1.1);
     box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
 }
 
@@ -3080,7 +3077,7 @@ body {
 }
 
 .especiales-gallery-item:hover {
-    transform: translateY(-8px) scale(1.02);
+    transform: translateY(-4px);
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
     border-color: rgba(255, 255, 255, 0.6);
 }
@@ -3092,9 +3089,7 @@ body {
     transition: transform 0.5s ease;
 }
 
-.especiales-gallery-item:hover img {
-    transform: scale(1.15);
-}
+
 
 .especiales-gallery-item .gallery-overlay {
     position: absolute;
@@ -3849,7 +3844,7 @@ body {
 }
 
 .promo-gallery-item:hover {
-    transform: translateY(-8px) scale(1.02);
+    transform: translateY(-4px);
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
     border-color: rgba(255, 255, 255, 0.6);
 }
@@ -3861,9 +3856,7 @@ body {
     transition: transform 0.5s ease;
 }
 
-.promo-gallery-item:hover img {
-    transform: scale(1.15);
-}
+
 
 .gallery-overlay {
     position: absolute;
@@ -3895,9 +3888,7 @@ body {
     transition: transform 0.3s ease;
 }
 
-.feature-card-modern:hover .feature-icon-modern {
-    transform: scale(1.1);
-}
+
 
 /* Responsive para feature cards modernas */
 @media (max-width: 768px) {
@@ -4001,9 +3992,7 @@ body {
     transition: transform 0.5s ease;
 }
 
-.hotel-card:hover .hotel-img[style*="background-image"] {
-    transform: scale(1.05);
-}
+
 
 /* Gallery Hover Effects para plan cards */
 .plan-img {
@@ -4033,9 +4022,7 @@ body {
     transition: transform 0.5s ease;
 }
 
-.plan-card:hover .plan-img[style*="background-image"] {
-    transform: scale(1.05);
-}
+
 
 /* Hero Sections Mejorados - Inspired by quindioesmio.com */
 .hero-badge {
@@ -5725,9 +5712,7 @@ body {
     transition: transform 0.3s;
 }
 
-.plan-card-enhanced:hover .plan-card-image-enhanced img {
-    transform: scale(1.05);
-}
+
 
 .plan-badge-overlay {
     position: absolute;
@@ -6384,9 +6369,7 @@ body {
     transition: transform 0.3s;
 }
 
-.imagen-principal:hover {
-    transform: scale(1.02);
-}
+
 
 .galeria-miniaturas {
     display: flex;
@@ -6408,7 +6391,6 @@ body {
 
 .miniatura:hover {
     border-color: var(--naranja-brillante);
-    transform: scale(1.05);
 }
 
 .miniatura img {
@@ -10643,4 +10625,48 @@ section.hotel-hero {
         padding: 13px 16px;
         font-size: 0.92rem;
     }
+}
+/* Popup Cotización Rápida compacto y responsive */
+#quick-quote-form {
+    width: min(300px, calc(100vw - 32px)) !important;
+    max-width: min(300px, calc(100vw - 32px)) !important;
+    padding: 14px !important;
+}
+
+@media (max-width: 480px) {
+    #quick-quote-form {
+        width: calc(100vw - 32px) !important;
+    }
+}
+
+/* Selector de moneda (COP base -> USD/EUR) */
+#currency-toggle {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 9997;
+    display: flex;
+    gap: 4px;
+    background: var(--blanco, #fff);
+    border: 1px solid rgba(46, 90, 54, 0.2);
+    border-radius: 999px;
+    padding: 4px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+#currency-toggle button {
+    border: 1px solid transparent;
+    background: transparent;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #666;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+#currency-toggle button.active {
+    background: var(--verde-cafe, #2E5A36);
+    color: var(--blanco, #fff);
 }
