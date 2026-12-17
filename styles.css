@@ -10465,3 +10465,143 @@ section.hotel-hero {
     .hero-quote-row { flex-direction: column; }
     .hero-quote-btn { width: 100%; }
 }
+
+/* ============================================================
+   HOME COMPACTO - capa de densidad (override aditivo)
+   Objetivo: menos altura por objeto, más información por
+   pantalla. No elimina ninguna regla anterior.
+   ============================================================ */
+
+/* Secciones: menos aire vertical (antes 100px) */
+.section-white,
+.section-gray {
+    padding: 56px 0;
+}
+
+@media (max-width: 768px) {
+    .section-white,
+    .section-gray {
+        padding: 40px 0;
+    }
+}
+
+/* Tarjetas de servicios/experiencias (antes 220px) */
+.experiencias-grid {
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.experiencia-card {
+    height: 200px;
+    border-radius: var(--radius-lg);
+}
+
+/* Hero: contenido interior más compacto sin perder nada */
+.hero-steps {
+    margin: 14px 0 20px;
+    gap: 8px;
+}
+
+.hero-destinations {
+    margin: 10px 0;
+}
+
+/* Índice de acceso rápido bajo el hero */
+.home-quicknav {
+    background: var(--blanco);
+    border-bottom: var(--border-soft);
+}
+
+.home-quicknav-inner {
+    display: flex;
+    gap: 8px;
+    padding: 10px 15px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.home-quicknav-inner::-webkit-scrollbar {
+    display: none;
+}
+
+.home-quicknav a {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border: 1.5px solid rgba(46, 90, 54, 0.22);
+    border-radius: var(--radius-pill);
+    color: var(--verde-cafe);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.home-quicknav a:hover,
+.home-quicknav a:focus-visible {
+    background: var(--verde-cafe);
+    color: var(--blanco);
+}
+
+.home-quicknav a.qt-quicknav-wa {
+    border-color: var(--whatsapp-verde);
+    color: #0d7a44;
+}
+
+/* Secciones secundarias del home colapsadas (el contenido sigue en el DOM) */
+.qt-collapse {
+    max-width: 1200px;
+    margin: 20px auto;
+    border-radius: var(--radius-lg);
+    background: var(--blanco);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.qt-collapse > summary {
+    cursor: pointer;
+    padding: 16px 22px;
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--verde-cafe);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    list-style: none;
+}
+
+.qt-collapse > summary::-webkit-details-marker {
+    display: none;
+}
+
+.qt-collapse > summary::after {
+    content: '+';
+    font-size: 1.3rem;
+    line-height: 1;
+    color: var(--marron-madera);
+}
+
+.qt-collapse[open] > summary::after {
+    content: '\2212';
+}
+
+.qt-collapse > section {
+    margin: 0 !important;
+    box-shadow: none !important;
+}
+
+@media (max-width: 768px) {
+    .qt-collapse {
+        margin: 12px 10px;
+        border-radius: var(--radius-md);
+    }
+    .qt-collapse > summary {
+        padding: 13px 16px;
+        font-size: 0.92rem;
+    }
+}

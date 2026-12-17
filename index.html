@@ -2005,6 +2005,20 @@ main#main-content{padding-top:84px;}
         </div>
     </section>
 
+    <!-- Índice de acceso rápido: toda la información a un toque -->
+    <nav class="home-quicknav" aria-label="Acceso rápido a la información del sitio">
+        <div class="container home-quicknav-inner">
+            <a href="#planes-destacados"><i class="fas fa-map-marked-alt" aria-hidden="true"></i> Planes</a>
+            <a href="precios-planes-turisticos-quindio.html"><i class="fas fa-tags" aria-hidden="true"></i> Precios</a>
+            <a href="#experiencias"><i class="fas fa-mountain" aria-hidden="true"></i> Experiencias</a>
+            <a href="#hoteles"><i class="fas fa-bed" aria-hidden="true"></i> Hoteles</a>
+            <a href="#reviews"><i class="fas fa-star" aria-hidden="true"></i> Reseñas</a>
+            <a href="#blog"><i class="fas fa-newspaper" aria-hidden="true"></i> Blog</a>
+            <a href="pago.html"><i class="fas fa-credit-card" aria-hidden="true"></i> Pagar</a>
+            <a href="https://wa.me/573174426044?text=Hola%20Quind%C3%ADo%20Travel,%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener" class="qt-quicknav-wa"><i class="fab fa-whatsapp" aria-hidden="true"></i> Contacto</a>
+        </div>
+    </nav>
+
 
     <section class="plans-section container" id="planes-destacados">
         <p class="section-eyebrow">Catálogo de planes</p>
@@ -4815,5 +4829,30 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <a href="https://wa.me/573174426044?text=Hola%20Quind%C3%ADo%20Travel,%20quiero%20reservar" target="_blank" rel="noopener" class="qt-sticky-wa"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
         <a href="tel:+573174426044" class="qt-sticky-call"><i class="fas fa-phone" aria-hidden="true"></i> Llamar</a>
     </nav>
+
+    <!-- Colapsa secciones secundarias del home: el contenido permanece en el DOM -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var secciones = [
+            ['sostenibilidad', 'Turismo sostenible y responsable'],
+            ['video', 'Video testimonial'],
+            ['instagram', 'S\u00EDguenos en Instagram'],
+            ['programa-lealtad', 'Programa de lealtad'],
+            ['mapa', 'Mapa tur\u00EDstico del Quind\u00EDo']
+        ];
+        secciones.forEach(function (par) {
+            var sec = document.getElementById(par[0]);
+            if (!sec || (sec.parentElement && sec.parentElement.classList.contains('qt-collapse'))) return;
+            var det = document.createElement('details');
+            det.className = 'qt-collapse';
+            var sum = document.createElement('summary');
+            sum.textContent = par[1];
+            sec.parentNode.insertBefore(det, sec);
+            det.appendChild(sum);
+            det.appendChild(sec);
+            if (location.hash === '#' + par[0]) det.open = true;
+        });
+    });
+    </script>
 </body>
 </html>
