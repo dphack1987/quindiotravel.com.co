@@ -18,7 +18,9 @@ function getAllHtmlFiles(dir, fileList = []) {
     if (stat.isDirectory()) {
       if (!['node_modules', '.git', 'docs', 'competitive-engine', 'don-chucho-backend', 
             'generated-pages', 'outreach_data', 'pseo-engine', 'programmatic-pages', 
-            'scripts', 'sitemaps', 'promocion-del-mes', 'components', 'blog'].includes(file)) {
+            'scripts', 'sitemaps', 'promocion-del-mes', 'components', 'blog',
+            'dist', '_redirects-pSEO', 'documentation_archive', 'lead_automation_system',
+            'tests'].includes(file)) {
         getAllHtmlFiles(filePath, fileList);
       }
     } else if (file.endsWith('.html')) {
@@ -33,6 +35,7 @@ const htmlFiles = getAllHtmlFiles(rootDir);
 console.log(`📄 Analizando ${htmlFiles.length} archivos HTML para canonical tags...`);
 
 const canonicalIssues = [];
+const consolidations = [];
 const pagesWithCanonical = [];
 const pagesWithoutCanonical = [];
 
@@ -50,16 +53,34 @@ htmlFiles.forEach(filePath => {
       pagesWithCanonical.push({ file: relativePath, canonical: canonicalUrl });
       
       // Verificar si el canonical apunta a una URL diferente
-      const fileName = path.basename(filePath);
-      const expectedCanonical = `https://quindiotravel.com.co/${fileName}`;
+      // La URL esperada respeta la ruta real (en/, zh/, subdirectorios pSEO, etc.)
+      const relUrl = relativePath.split(path.sep).join('/');
+      const expectedCanonical = `https://quindiotravel.com.co/${relUrl}`;
+      // index.html puede canonizarse como su directorio ("/en/" equivale a "/en/index.html")
+      const normalizeUrl = (u) => u.replace(/index\.html$/, '').replace(/\/+$/, '');
       
-      if (canonicalUrl !== expectedCanonical && canonicalUrl !== `https://quindiotravel.com.co/`) {
-        canonicalIssues.push({
-          file: relativePath,
-          canonical: canonicalUrl,
-          expected: expectedCanonical,
-          issue: 'Canonical apunta a URL diferente'
-        });
+      if (normalizeUrl(canonicalUrl) !== normalizeUrl(expectedCanonical) && canonicalUrl !== `https://quindiotravel.com.co/`) {
+        // Puede ser consolidación intencional (pSEO -> página principal).
+        // Solo es issue si el destino canonical NO existe en el sitio.
+        const sitePrefix = 'https://quindiotravel.com.co/';
+        let targetExists = false;
+        if (canonicalUrl.startsWith(sitePrefix)) {
+          const localPath = canonicalUrl.slice(sitePrefix.length).split('#')[0].split('?')[0];
+          targetExists = [
+            path.join(rootDir, localPath),
+            path.join(rootDir, localPath, 'index.html')
+          ].some(candidate => fs.existsSync(candidate));
+        }
+        if (targetExists) {
+          consolidations.push({ file: relativePath, canonical: canonicalUrl });
+        } else {
+          canonicalIssues.push({
+            file: relativePath,
+            canonical: canonicalUrl,
+            expected: expectedCanonical,
+            issue: 'Canonical apunta a URL inexistente o externa'
+          });
+        }
       }
     } else {
       pagesWithoutCanonical.push(relativePath);
@@ -71,6 +92,7 @@ htmlFiles.forEach(filePath => {
 
 console.log(`\n✅ Páginas con canonical tag: ${pagesWithCanonical.length}`);
 console.log(`❌ Páginas sin canonical tag: ${pagesWithoutCanonical.length}`);
+console.log(`ℹ️  Canonical a otra página existente (consolidación intencional): ${consolidations.length}`);
 console.log(`⚠️  Páginas con canonical issues: ${canonicalIssues.length}`);
 
 if (canonicalIssues.length > 0) {

@@ -366,6 +366,42 @@
 }
 
 /* ============================================================
+   GUÍA DEL SISTEMA DE DISEÑO (enriquecimiento, no borra nada)
+   ------------------------------------------------------------
+   Paleta y roles:
+     --verde-cafe        Color primario de marca (verde cafetal).
+     --verde-claro       Secundario / hover y gradientes de marca.
+     --amarillo-suave    Acento CTA cálido (usar con moderación).
+     --naranja-brillante Acento de urgencia (promos). Máximo 1 por vista.
+     --marron-madera     Acento café/tierra (detalles, iconos).
+     --vip-gold          Solo para contenido "premium/VIP".
+     --azul-profundo     DEPRECADO para decoración: solo estados
+                         semánticos (ej. indicador "frío"). No usar en
+                         nuevos componentes de marca.
+     Superficies: --blanco, --gris-claro, --qt-surface*
+     Texto: --texto-oscuro
+
+   Tipografía:
+     --font-titulos  Fraunces (serif)  -> h1-h3, precios destacados
+     --font-texto    Inter (sans)      -> cuerpo, UI
+     Escala: --text-xs .. --text-hero (clamp responsive)
+
+   Botones canónicos (nueva UI debe usar SOLO estos):
+     .btn-green     Acción primaria sólida (reservar, enviar).
+     .btn-whatsapp  Contacto por WhatsApp.
+     .btn-outline   Acción secundaria (borde).
+     .btn           Base estructural (tamaño/padding).
+   Las demás variantes .btn-* (30 en total) se conservan por
+   compatibilidad con páginas existentes: NO se borran, pero no
+   deberían usarse en páginas nuevas.
+
+   Reglas:
+     - No declarar tokens fuera de este :root.
+     - Radios: --radius-sm .. --radius-pill. Sombras: --shadow-sm .. xl.
+     - Espaciado y z-index: usar los tokens existentes.
+   ============================================================ */
+
+/* ============================================================
    ENRIQUECIMIENTO VISUAL HOME - CAPA NO DESTRUCTIVA
    ============================================================ */
 

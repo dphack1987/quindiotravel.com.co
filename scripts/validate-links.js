@@ -18,7 +18,8 @@ function getAllHtmlFiles(dir, fileList = []) {
     if (stat.isDirectory()) {
       if (!['node_modules', '.git', 'docs', 'competitive-engine', 'don-chucho-backend', 
             'generated-pages', 'outreach_data', 'pseo-engine', 'programmatic-pages', 
-            'scripts', 'sitemaps', 'promocion-del-mes', 'components', 'tests', 'dist'].includes(file)) {
+            'scripts', 'sitemaps', 'promocion-del-mes', 'components', 'tests', 'dist',
+            'documentation_archive'].includes(file)) {
         getAllHtmlFiles(filePath, fileList);
       }
     } else if (file.endsWith('.html')) {
@@ -81,7 +82,7 @@ htmlFiles.forEach(filePath => {
     while ((match = imgRegex.exec(content)) !== null) {
       const imgTag = match[0];
       // Pixeles de seguimiento 1x1 ocultos: son decorativos, alt vacio es lo correcto
-      if (imgTag.includes('display:none')) {
+      if (imgTag.includes('display:none') || /width=["']?1["']?/.test(imgTag) && /height=["']?1["']?/.test(imgTag)) {
         continue;
       }
       if (!imgTag.includes('alt=') || imgTag.includes('alt=""') || imgTag.includes("alt=''")) {
@@ -112,10 +113,20 @@ htmlFiles.forEach(filePath => {
 
 console.log('\n📋 RESULTADOS DE VALIDACIÓN:');
 console.log(`\n🔗 Enlaces Rotos: ${linkIssues.brokenLinks.length}`);
-if (linkIssues.brokenLinks.length > 0 && linkIssues.brokenLinks.length <= 10) {
+if (linkIssues.brokenLinks.length > 0) {
+  // Agrupar por archivo de destino para que el reporte sea accionable
+  const byTarget = new Map();
   linkIssues.brokenLinks.forEach(item => {
-    console.log(`   - ${item.file}: ${item.link} - ${item.issue}`);
+    const key = item.link;
+    if (!byTarget.has(key)) byTarget.set(key, []);
+    byTarget.get(key).push(item.file);
   });
+  [...byTarget.entries()]
+    .sort((a, b) => b[1].length - a[1].length)
+    .forEach(([link, files]) => {
+      const uniq = [...new Set(files)];
+      console.log(`   - ${link} (${files.length} refs en ${uniq.length} archivos)${uniq.length <= 3 ? ' <- ' + uniq.join(', ') : ''}`);
+    });
 }
 
 console.log(`\n⚪ Enlaces Vacíos: ${linkIssues.emptyLinks.length}`);
