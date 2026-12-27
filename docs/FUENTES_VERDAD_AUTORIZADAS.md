@@ -1,7 +1,7 @@
 # 📋 Fuentes de Verdad Autorizadas - Quindío Travel
 
 **Fecha:** 2026-08-13  
-**Última actualización:** 2026-10-02 (promoción del mes: octubre 2026)  
+**Última actualización:** 2026-12-24 (Promoción del Mes Diciembre 2026 y Plan Especial Navidad revisados)  
 **Estado:** Documentación Oficial
 
 ---
@@ -14,12 +14,15 @@
 |-----------|-----|--------|---------------|
 | `docs/informacion-de-precios/PORTAFOLIO PLANES NACIONALES 2026.docx` | Precios planes 1-6 | ✅ OFICIAL | Fuente de verdad definitiva |
 | `docs/plan_turistico_exclusivo/Plan salento filandia Y ocaso.docx` | Plan Exclusivo Salento-Filandia-Ocaso | ✅ OFICIAL | Plan especial 4D/3N inmersión cafetera |
-| `promocion-del-mes/plan-octubre-solo-parques.docx` | Promoción Octubre 2026 | ✅ OFICIAL | Promoción del mes vigente (5D/4N Solo Parques) |
-| `docs/promociones y precios para diciembre/planes especiales para diciembre con oferta max 30 cupos.docx` | Planes Especiales Diciembre (original) | ✅ OFICIAL | Temporada alta, máx. 30 cupos |
-| `docs/PLANES_ESPECIALES_DICIEMBRE.md` | Planes especiales temporada alta | ✅ OFICIAL | Temporada alta diciembre |
+| `promocion-del-mes/plan-octubre-solo-parques.docx` | Promoción Octubre 2026 (histórica) | 📁 HISTÓRICO | Ya no vigente; no usar como promoción actual |
+| `docs/promociones y precios para diciembre/planes especiales para diciembre con oferta max 30 cupos.docx` | Plan Especial Navidad (original) | ✅ OFICIAL | Temporada alta 15 dic–20 ene, máx. 30 cupos, 4D/3N |
+| `docs/PLANES_ESPECIALES_DICIEMBRE.md` | Plan Especial Navidad (resumen) | ✅ OFICIAL | 3 desayunos y 3 cenas (sin almuerzos), precios Radio Taxi |
+| `promocion-del-mes/promo-diciembre.jpeg` | **Promoción del Mes Diciembre 2026** | ✅ OFICIAL | Afiche oficial 4D/3N; copia web en `assets/images/promocion-mes/promo-diciembre.jpeg` (idéntica, SHA-256 verificado) |
+| `promo-diciembre-2026.html` | Página Promoción del Mes Diciembre 2026 | ✅ OFICIAL | Debe coincidir con el afiche `promo-diciembre.jpeg` |
+| `planes-especiales-diciembre-2026.html` | Página Plan Especial Navidad 2026 | ✅ OFICIAL | Debe coincidir con `PLANES_ESPECIALES_DICIEMBRE.md` |
 | `docs/PROMPTS_IA_BIBLIOTECA_WHATSAPP.md` | Prompt maestro WhatsApp segmentado | ✅ OFICIAL | Anti-alucinación precios |
 | `docs/biblioteca-whatsapp-planes.md` | Respuestas WhatsApp por plan | ✅ OFICIAL | v1 P/F/I/G |
-| `promo-octubre-2026.html` | Promoción del mes octubre | ✅ OFICIAL | Plan Octubre 2026 (5D/4N Solo Parques) |
+| `promo-octubre-2026.html` | Promoción del mes octubre | 📁 HISTÓRICO | Plan Octubre 2026 (5D/4N Solo Parques), ya no vigente |
 | `documentation_archive/PROMO_SEO_VISUAL_IMPROVEMENT_GUIDE.md` | Guía SEO promoción (histórico agosto) | 📁 HISTÓRICO | No usar para precios |
 
 ---
@@ -139,11 +142,12 @@
 2. **Mostrar otras categorías** como opciones en cotizador
 3. **Plan Exclusivo Salento-Filandia-Ocaso** usa precios desde acomodación cuádruple como base
 4. **Temporada alta** disponible en:
-   - Documento de planes especiales diciembre (15 dic - 20 ene)
+   - **Plan Especial Navidad** (`planes-especiales-diciembre-2026.html`, fuente `docs/PLANES_ESPECIALES_DICIEMBRE.md`): 15 dic 2026–20 ene 2027, 4D/3N, máx. 30 cupos, 3 desayunos y 3 cenas (sin almuerzos), desde $1.464.000 cuádruple (Cabañas La Esmeralda)
 5. **Promociones especiales** disponibles en:
-   - Promoción Octubre 2026 (5D/4N Solo Parques, según DOCX `promocion-del-mes/plan-octubre-solo-parques.docx`)
+   - **Promoción del Mes Diciembre 2026** (`promo-diciembre-2026.html`, fuente `promocion-del-mes/promo-diciembre.jpeg`): 4D/3N, 3 desayunos + 3 cenas + 2 almuerzos, Termales de Santa Rosa, RECUCA y Recorrido Cacaotero; precios propios según hotel y ocupación; tarifas hasta el 20 dic (+10% del 20 dic al 20 ene).
+   - Promoción Octubre 2026 (5D/4N Solo Parques): **histórica**, ya no vigente.
 6. **Transporte Placa Blanca** solo disponible por cotización especial
-7. **Planes autorizados** para uso general en el website: planes 1-6 + Plan Exclusivo Salento-Filandia-Ocaso + Promoción Octubre 2026
+7. **Planes autorizados** para uso general en el website: planes 1-6 + Plan Exclusivo Salento-Filandia-Ocaso + **Promoción del Mes Diciembre 2026** + **Plan Especial Navidad 2026**
 
 ---
 
@@ -159,18 +163,51 @@
 
 ## 🎄 PROMOCIONES AUTORIZADAS
 
-### **Promoción Octubre 2026 (vigente):**
-- **Fuente:** `promocion-del-mes/plan-octubre-solo-parques.docx` ✅ OFICIAL
-- **Página:** `promo-octubre-2026.html` ✅ OFICIAL
-- **Período:** octubre 2026
-- **Contenido:** Plan 5D/4N Solo Parques (Parque del Café, PANACA, Parque los Arrieros, RECUCA), tarifa por persona, Radio Taxi del Quindío
-- **Desde:** $1.125.000 (cuádruple, Cabañas La Esmeralda)
+> **⚠️ NO CONFUNDIR:** la **Promoción del Mes Diciembre 2026** y el **Plan Especial Navidad 2026** son dos productos distintos, con precios, inclusiones y vigencias diferentes.
 
-### **Planes Especiales Diciembre 2026:**
-- **Fuente:** `docs/PLANES_ESPECIALES_DICIEMBRE.md` ✅ OFICIAL (original DOCX: `docs/promociones y precios para diciembre/...docx`)
-- **Período:** 15 diciembre 2026 - 20 enero 2027
-- **Cupos:** 30 cupos limitados
-- **Contenido:** Plan 4D/3N temporada alta con Radio Taxi (Placa Blanca solo por cotización especial)
+### **A) Promoción del Mes Diciembre 2026 (4D/3N, vigente hasta 20 dic 2026)**
+- **Fuente:** `promocion-del-mes/promo-diciembre.jpeg` ✅ OFICIAL (afiche); copia idéntica en `assets/images/promocion-mes/promo-diciembre.jpeg`
+- **Página:** `promo-diciembre-2026.html`
+- **Duración:** 4 días / 3 noches
+- **Vigencia de tarifas:** hasta el 20 de diciembre de 2026. Del 20 de diciembre al 20 de enero se incrementan un 10%.
+- **Incluye:** 3 noches de alojamiento, 3 desayunos, 3 cenas y 2 almuerzos; Pasaporte al Parque del Café; visita al Valle de Cocora y Salento; Filandia (Mirador El Encanto y Calle del Tiempo Detenida); Termales de Santa Rosa de Cabal; Parque RECUCA (Tour del Café) y Recorrido Cacaotero (Tour del Cacao); asistencia médica; transporte desde aeropuerto de Pereira o Armenia al alojamiento elegido y atractivos.
+- **Tarifas por persona (COP):**
+
+| Alojamiento | Doble | Triple | Cuádruple |
+|-------------|-------|--------|-----------|
+| Cabañas La Esmeralda | $2.657.000 | $2.097.000 | $1.810.000 |
+| Hotel Campestre Los Girasoles | $3.035.000 | $2.465.000 | $2.180.000 |
+| Hotel Campestre Café Café | $3.240.000 | $2.630.000 | $2.350.000 |
+
+- **Itinerario oficial (afiche):**
+  - Día 1: llegada aeropuerto Pereira o Armenia; traslado al balneario Termales de Santa Rosa (baño y menú del día); 9:00 p.m. traslado al alojamiento elegido.
+  - Día 2: desayuno 8:00 a.m.; Valle de Cocora 10:30; Salento (incluye almuerzo); 12:30 p.m. Filandia (Mirador El Encanto y Calle del Tiempo Detenida); 5:00 p.m. regreso y cena.
+  - Día 3: desayuno 9:00 a.m.; Parque del Café con pasaporte múltiple (no incluye almuerzo); 5:00 p.m. regreso y cena.
+  - Día 4: desayuno 8:00 a.m.; Parque RECUCA (Tour del Café, incluye almuerzo típico) y recorrido cacaotero (Tour del Cacao); 5:00 p.m. traslado a Armenia o aeropuerto de Pereira.
+
+### **B) Plan Especial Navidad 2026 — Temporada Alta (4D/3N, 15 dic 2026–20 ene 2027)**
+- **Fuente:** `docs/PLANES_ESPECIALES_DICIEMBRE.md` ✅ OFICIAL (original DOCX: `docs/promociones y precios para diciembre/planes especiales para diciembre con oferta max 30 cupos.docx`)
+- **Página:** `planes-especiales-diciembre-2026.html`
+- **Duración:** 4 días / 3 noches
+- **Período:** 15 de diciembre de 2026 al 20 de enero de 2027
+- **Cupos:** máximo 30 por fecha
+- **Incluye:** 3 noches de alojamiento, 3 desayunos y 3 cenas (**sin almuerzos**); Pasaporte al Parque del Café; Valle de Cocora; Salento y Filandia (Mirador, Museo del Canasto, Calle del Tiempo Detenida); Parque PANACA; Parque RECUCA (experiencia Bogadera); asistencia médica; transporte desde terminal/aeropuerto de Armenia al alojamiento y atractivos.
+- **Tarifas por persona con Radio Taxi (COP):**
+
+| Hotel | Categoría | 2 pax | 3 pax | 4 pax |
+|-------|-----------|-------|-------|-------|
+| Cabañas La Esmeralda | Intermedia | $1.840.000 | $1.589.000 | $1.464.000 |
+| Finca Hotel Los Girasoles | Intermedia VIP | $2.828.000 | $2.577.000 | $2.452.000 |
+| Hotel Campestre Café Café | Intermedia VIP | $4.034.000 | $3.784.000 | $3.658.000 |
+
+- **Placa Blanca:** tarifas superiores solo por cotización especial (no publicar como tarifa base).
+- **No incluye Termales de Santa Rosa ni almuerzos** (a diferencia de la Promoción del Mes Diciembre 2026).
+
+### **C) Promoción Octubre 2026 (histórica):**
+- **Fuente:** `promocion-del-mes/plan-octubre-solo-parques.docx`
+- **Página:** `promo-octubre-2026.html`
+- **Período:** octubre 2026 (ya no vigente)
+- **Desde:** $1.125.000 (cuádruple, Cabañas La Esmeralda)
 
 ---
 

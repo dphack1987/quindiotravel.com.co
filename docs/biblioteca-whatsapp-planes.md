@@ -243,16 +243,36 @@
 
 ---
 
-## PLANES ESPECIALES DICIEMBRE (15 dic – 20 ene) — Radio Taxi
+## PROMOCIÓN DEL MES DICIEMBRE 2026 (4D/3N)
 
 ### Mensaje general (cualquier segmento)
 > Hola {nombre} 👋  
-> El **Plan Especial Diciembre** (4D/3N, 15 dic–20 ene) incluye 3 noches, 3 desayunos, 3 cenas, Parque del Café, Valle de Cocora, Salento y Filandia, PANACA, RECUCA, asistencia médica y transporte. Máximo 30 cupos.  
+> La **Promoción del Mes Diciembre 2026** (4D/3N) incluye 3 noches, 3 desayunos, 3 cenas, 2 almuerzos, Parque del Café, Valle de Cocora y Salento, Filandia, Termales de Santa Rosa, RECUCA, Recorrido Cacaotero, asistencia médica y transporte desde el aeropuerto Pereira/Armenia.  
+> **Tarifas por persona:**  
+> · Cabañas La Esmeralda: doble $2.657.000 · triple $2.097.000 · cuádruple $1.810.000  
+> · Finca Hotel Los Girasoles: doble $3.035.000 · triple $2.465.000 · cuádruple $2.180.000  
+> · Hotel Campestre Café Café: doble $3.240.000 · triple $2.630.000 · cuádruple $2.350.000  
+> Tarifas válidas hasta el 20 de diciembre (+10% del 20 dic al 20 ene).  
+> ¿Para cuántas personas y qué fechas estás pensando?
+
+### Aclaración frente al Plan Especial Navidad
+> Son dos productos distintos: la **Promoción del Mes Diciembre 2026** incluye 2 almuerzos y Termales de Santa Rosa; el **Plan Especial Navidad 2026** no incluye almuerzos ni Termales de Santa Rosa. Si me confirmas fechas y número de personas, te digo cuál te conviene.
+
+---
+
+## PLAN ESPECIAL NAVIDAD 2026 (15 dic 2026 – 20 ene 2027) — Radio Taxi
+
+### Mensaje general (cualquier segmento)
+> Hola {nombre} 👋  
+> El **Plan Especial Navidad 2026** (4D/3N, 15 dic 2026–20 ene 2027, máximo 30 cupos) incluye 3 noches, 3 desayunos y 3 cenas (sin almuerzos), Parque del Café, Valle de Cocora, Salento y Filandia, Museo del Canasto, PANACA, RECUCA, asistencia médica y transporte.  
 > **Tarifas Radio Taxi por persona (temporada alta):**  
 > · Cabañas La Esmeralda: 2 pax $1.840.000 · 3 pax $1.589.000 · 4 pax $1.464.000  
 > · Finca Hotel Los Girasoles: 2 pax $2.828.000 · 3 pax $2.577.000 · 4 pax $2.452.000  
 > · Hotel Campestre Café Café: 2 pax $4.034.000 · 3 pax $3.784.000 · 4 pax $3.658.000  
-> ¿Para cuántas personas y qué fechas en diciembre?
+> ¿Para cuántas personas y qué fechas en diciembre o enero?
+
+### Si comparan con la Promoción del Mes
+> Son dos productos distintos: la **Promoción del Mes Diciembre 2026** incluye 2 almuerzos y Termales de Santa Rosa; el **Plan Especial Navidad 2026** no incluye almuerzos ni Termales de Santa Rosa. ¿Cuál de los dos quieres cotizar y para qué fechas?
 
 ### Si preguntan por transporte especial (Placa Blanca)
 > Para vehículo turístico Placa Blanca te cotizamos aparte (no está en la tarifa base de Radio Taxi). ¿Me confirmas número de personas y fechas exactas?
@@ -264,8 +284,9 @@
 | Pregunta | Respuesta |
 |----------|-----------|
 | ¿Hacen descuentos? | Los precios publicados son de temporada baja Radio Taxi. Si hay promo vigente, la indicamos; si no, se cotiza tarifa oficial. |
+| ¿Promoción del Mes y Plan Especial son lo mismo? | No. La Promoción del Mes Diciembre 2026 incluye 2 almuerzos y Termales de Santa Rosa; el Plan Especial Navidad 2026 no incluye almuerzos ni Termales. No mezclar tarifas. |
 | ¿Qué incluye el plan X? | Responder solo con el bloque INCLUYE del plan correspondiente. |
-| ¿Precio en temporada alta? | Se cotiza según fecha; los valores del website son temporada baja. |
+| ¿Precio en temporada alta? | Usar la tabla de la Promoción del Mes Diciembre 2026 o del Plan Especial Navidad 2026 según el producto; para otros planes se cotiza según fecha. |
 | ¿Placa Blanca? | Solo cotización especial (no usar tarifas Placa Blanca en mensajes base). |
 | ¿Niños? | Tarifa niño 2-10 según plan (ver precios § FUENTES_VERDAD). |
 | ¿Reembolsos / cambios? | No inventar política: escalar a gerencia (gerencia@quindiotravel.net / 3174426044). |
@@ -277,5 +298,6 @@
 | Fecha | Cambio |
 |-------|--------|
 | 2026-09-24 | Creación biblioteca v1 con precios autorizados + prompts IA |
+| 2026-12-24 | Agregada Promoción del Mes Diciembre 2026 y separada del Plan Especial Navidad 2026 |
 
 **Próximo:** añadir variantes generadas con `PROMPTS_IA_BIBLIOTECA_WHATSAPP.md` tras checklist de 6 ítems.

@@ -14,9 +14,9 @@
         if (path.includes('plan-1')) return 'Escapada Cafetera (2D/1N)';
         if (path.includes('plan-2')) return 'Aventura Natural (3D/2N)';
         if (path.includes('plan-3')) return 'Experiencia Completa (4D/3N)';
-        if (path.includes('plan-4')) return 'Termales Santa Rosa (4D/3N)';
-        if (path.includes('plan-5')) return 'Tradición y Raíces (4D/3N)';
-        if (path.includes('plan-6')) return 'Experiencia Premium (5D/4N)';
+        if (path.includes('plan-4')) return 'Relax y Aventura en Termales (4D/3N)';
+        if (path.includes('plan-5')) return 'Experiencia Premium (4D/3N)';
+        if (path.includes('plan-6')) return 'La Experiencia Definitiva (5D/4N)';
         return null;
     }
 

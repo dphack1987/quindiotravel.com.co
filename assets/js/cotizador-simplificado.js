@@ -1,49 +1,50 @@
 // Cotizador Simplificado - JavaScript
 document.addEventListener('DOMContentLoaded', function() {
-    // Datos de planes por duración
+    // Datos de planes oficiales por duración
+    const waLink = (mensaje) => 'https://wa.me/573174426044?text=' + encodeURIComponent(mensaje);
     const planesPorDuracion = {
         '2d1n': [
             {
-                nombre: 'Plan Vive El Eje Cafetero Temático',
+                nombre: 'Escapada Cafetera de Fin de Semana',
                 precio: '$425.000',
-                incluye: 'Parque del Café, Salento, alojamiento, desayuno y cena',
-                link: 'https://wa.me/573174426044?text=Hola%20Quindío%20Travel,%20quiero%20el%20Plan%20Vive%20El%20Eje%20Cafetero%20Temático'
+                incluye: 'Parque del Café, PANACA, alojamiento, desayuno y cena',
+                link: waLink('Hola Quindío Travel, quiero el Plan Escapada Cafetera de Fin de Semana (2D/1N)')
             }
         ],
         '3d2n': [
             {
-                nombre: 'Plan Naturaleza y Diversión Cafetera',
+                nombre: 'Aventura Natural en el Eje Cafetero',
                 precio: '$562.000',
-                incluye: 'Parque del Café, PANACA, Salento, alojamiento, desayuno y cena',
-                link: 'https://wa.me/573174426044?text=Hola%20Quindío%20Travel,%20quiero%20el%20Plan%20Naturaleza%20y%20Diversión%20Cafetera'
+                incluye: 'Parque del Café, PANACA, alojamiento, desayuno y cena',
+                link: waLink('Hola Quindío Travel, quiero el Plan Aventura Natural en el Eje Cafetero (3D/2N)')
             }
         ],
         '4d3n': [
             {
-                nombre: 'Plan La Experiencia Completa del Eje',
+                nombre: 'Experiencia Completa del Eje Cafetero',
                 precio: '$777.000',
-                incluye: 'Valle de Cocora, Salento, Filandia, parques, alojamiento, desayuno y cena',
-                link: 'https://wa.me/573174426044?text=Hola%20Quindío%20Travel,%20quiero%20el%20Plan%20La%20Experiencia%20Completa%20del%20Eje'
+                incluye: 'Valle de Cocora, Salento, Filandia, PANACA, Parque del Café, alojamiento, desayuno y cena',
+                link: waLink('Hola Quindío Travel, quiero el Plan Experiencia Completa del Eje Cafetero (4D/3N)')
             },
             {
-                nombre: 'Plan Aventura y Relax Termal',
+                nombre: 'Relax y Aventura en Termales del Eje',
                 precio: '$798.000',
-                incluye: 'Valle de Cocora, Termales Santa Rosa, pueblos, alojamiento, desayuno y cena',
-                link: 'https://wa.me/573174426044?text=Hola%20Quindío%20Travel,%20quiero%20el%20Plan%20Aventura%20y%20Relax%20Termal'
+                incluye: 'Balneario Santa Rosa de Cabal, Parque del Café, PANACA, alojamiento, desayuno y cena',
+                link: waLink('Hola Quindío Travel, quiero el Plan Relax y Aventura en Termales del Eje (4D/3N)')
             },
             {
-                nombre: 'Plan Tradición y Raíces de la Arriería',
+                nombre: 'Experiencia Premium del Eje Cafetero',
                 precio: '$788.000',
-                incluye: 'Cultura cafetera, Salento, Filandia, Parque Los Arrieros, alojamiento, desayuno y cena',
-                link: 'https://wa.me/573174426044?text=Hola%20Quindío%20Travel,%20quiero%20el%20Plan%20Tradición%20y%20Raíces%20de%20la%20Arriería'
+                incluye: 'Parque Los Arrieros, PANACA, Parque del Café, alojamiento, desayuno y cena',
+                link: waLink('Hola Quindío Travel, quiero el Plan Experiencia Premium del Eje Cafetero (4D/3N)')
             }
         ],
         '5d4n': [
             {
-                nombre: 'Plan Gran Quindío Integral',
+                nombre: 'La Experiencia Definitiva del Eje Cafetero',
                 precio: '$1.008.000',
-                incluye: 'Experiencia completa Eje Cafetero, todos los destinos, alojamiento, desayuno y cena',
-                link: 'https://wa.me/573174426044?text=Hola%20Quindío%20Travel,%20quiero%20el%20Plan%20Gran%20Quindío%20Integral'
+                incluye: 'PANACA, Termales Santa Rosa, Parque del Café, RECUCA, Valle de Cocora, alojamiento, desayuno y cena',
+                link: waLink('Hola Quindío Travel, quiero el Plan La Experiencia Definitiva del Eje Cafetero (5D/4N)')
             }
         ]
     };

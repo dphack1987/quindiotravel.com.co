@@ -9,7 +9,7 @@
         'escapada': { name: 'Escapada Cafetera', days: '2D/1N', price: '$425K', emoji: '☕' },
         'aventura': { name: 'Aventura Natural', days: '3D/2N', price: '$562K', emoji: '🌿' },
         'completa': { name: 'Experiencia Completa', days: '4D/3N', price: '$777K', emoji: '⭐' },
-        'granquindio': { name: 'Gran Quindío', days: '5D/4N', price: '$1.05M', emoji: '👑' }
+        'granquindio': { name: 'La Experiencia Definitiva', days: '5D/4N', price: '$1.008M', emoji: '👑' }
     };
 
     const groups = {

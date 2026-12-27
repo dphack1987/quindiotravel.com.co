@@ -166,15 +166,28 @@ PRECIOS (Hotel Vista Hermosa o similar):
 - Cuádruple: $1.310.000
 ```
 
-### PLANES ESPECIALES DICIEMBRE (15 dic – 20 ene) — SOLO Radio Taxi
+### PROMOCIÓN DEL MES DICIEMBRE 2026 — Tarifas hasta 20 dic (+10% 20 dic–20 ene)
 ```
-TITULO: Plan Especial Diciembre (temporada alta)
+TITULO: Promoción del Mes Diciembre 2026
+DURACION: 4 días / 3 noches
+INCLUYE: 3 noches, 3 desayunos, 3 cenas, 2 almuerzos, Parque del Café, Valle de Cocora y Salento, Filandia (Mirador El Encanto y Calle del Tiempo Detenida), Termales de Santa Rosa, RECUCA (Tour del Café), Recorrido Cacaotero (Tour del Cacao), asistencia médica y transporte aeropuerto Pereira/Armenia ↔ alojamiento ↔ atractivos.
+TARIFAS POR PERSONA:
+- Cabañas La Esmeralda: doble $2.657.000 · triple $2.097.000 · cuádruple $1.810.000
+- Finca Hotel Los Girasoles: doble $3.035.000 · triple $2.465.000 · cuádruple $2.180.000
+- Hotel Campestre Café Café: doble $3.240.000 · triple $2.630.000 · cuádruple $2.350.000
+REGLA: Es un producto distinto al Plan Especial Navidad 2026. No mezclar precios ni inclusiones entre ambos.
+```
+
+### PLAN ESPECIAL NAVIDAD 2026 (15 dic 2026 – 20 ene 2027) — SOLO Radio Taxi
+```
+TITULO: Plan Especial Navidad 2026 (temporada alta)
 DURACION: 4 días / 3 noches · máx 30 cupos
-INCLUYE: 3 noches, 3 desayunos, 3 cenas, Pasaporte Parque del Café, Valle de Cocora, Salento y Filandia (mirador, museo del canasto, calle del tiempo detenida), PANACA, RECUCA, asistencia médica, transporte terminal ↔ alojamiento ↔ atractivos.
+INCLUYE: 3 noches, 3 desayunos, 3 cenas (sin almuerzos), Pasaporte Parque del Café, Valle de Cocora, Salento y Filandia (mirador, museo del canasto, calle del tiempo detenida), PANACA, RECUCA, asistencia médica, transporte terminal ↔ alojamiento ↔ atractivos.
 TARIFAS RADIO TAXI (por persona):
 - Cabañas La Esmeralda (Intermedia): 2 pax $1.840.000 · 3 pax $1.589.000 · 4 pax $1.464.000
 - Finca Hotel Los Girasoles (Intermedia VIP): 2 pax $2.828.000 · 3 pax $2.577.000 · 4 pax $2.452.000
 - Hotel Campestre Café Café (Intermedia VIP): 2 pax $4.034.000 · 3 pax $3.784.000 · 4 pax $3.658.000
+REGLA: Es un producto distinto de la Promoción del Mes Diciembre 2026. No incluye almuerzos ni Termales de Santa Rosa.
 NO mencionar Placa Blanca en mensajes base (solo cotización especial si preguntan).
 ```
 
