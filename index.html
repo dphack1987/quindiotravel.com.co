@@ -1546,7 +1546,7 @@
         "logo": "https://quindiotravel.com.co/assets/images/logo_quindio_travel.png",
         "image": "https://quindiotravel.com.co/assets/images/paisajes/eje-cafetero-aerial-view.webp",
         "telephone": "+57-317-4426044",
-        "email": "gerencia@quindiotravel.net",
+        "email": "quindiotravelot@gmail.com",
         "foundingDate": "2010",
         "priceRange": "$$ - $$$",
         "currenciesAccepted": "COP",
@@ -2014,7 +2014,7 @@ main#main-content{padding-top:84px;}
             <a href="#hoteles"><i class="fas fa-bed" aria-hidden="true"></i> Hoteles</a>
             <a href="#reviews"><i class="fas fa-star" aria-hidden="true"></i> Reseñas</a>
             <a href="#blog"><i class="fas fa-newspaper" aria-hidden="true"></i> Blog</a>
-            <a href="pago.html"><i class="fas fa-credit-card" aria-hidden="true"></i> Pagar</a>
+            <a href="pago.html"><i class="fas fa-credit-card" aria-hidden="true"></i> Reservar</a>
             <a href="https://wa.me/573174426044?text=Hola%20Quind%C3%ADo%20Travel,%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener" class="qt-quicknav-wa"><i class="fab fa-whatsapp" aria-hidden="true"></i> Contacto</a>
         </div>
     </nav>
@@ -3644,7 +3644,7 @@ main#main-content{padding-top:84px;}
                 <p data-i18n="footer.description">No solo vendemos viajes; somos la guía oficial para descubrir el Quindío auténtico.</p>
                 <p><strong data-i18n="footer.manager">Gerente:</strong> Álvaro Alzate Ortiz</p>
                 <p><strong><i class="fas fa-mobile-alt"></i> <span data-i18n="footer.phone">Celular / WhatsApp:</span></strong> (317) 442-6044</p>
-                <p><strong><i class="far fa-envelope"></i> <span data-i18n="footer.email">Correo:</span></strong> gerencia@quindiotravel.net</p>
+                <p><strong><i class="far fa-envelope"></i> <span data-i18n="footer.email">Correo:</span></strong> quindiotravelot@gmail.com</p>
                 <p><strong><i class="fas fa-certificate"></i> <span data-i18n="footer.rnt">RNT:</span> 18152 | NIT Registrado</strong></p>
                 <p><strong><i class="fas fa-map-marker-alt"></i> <span data-i18n="footer.location">Ubicación:</span></strong> Armenia, Quindío · Eje Cafetero, Colombia</p>
             </div>
@@ -3728,7 +3728,7 @@ main#main-content{padding-top:84px;}
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 Quindío Travel · RNT 18152. Todos los derechos reservados. Diseñado con <i class="fas fa-heart" style="color: #e74c3c;"></i> para el Eje Cafetero colombiano · Políticas de Tratamiento de Datos</p>
+            <p>&copy; 2026 Quindío Travel · RNT 18152. Todos los derechos reservados. Diseñado con <i class="fas fa-heart" style="color: #e74c3c;"></i> para el Eje Cafetero colombiano · <a href="politica-tratamiento-datos.html" style="color: inherit; text-decoration: underline;">Política de Tratamiento de Datos</a></p>
         </div>
     </footer>
 
@@ -4053,426 +4053,6 @@ main#main-content{padding-top:84px;}
                 }
             });
         }
-        async function procesarReserva(event) {
-            event.preventDefault();
-
-            const submitButton = event.target.querySelector('button[type="submit"]');
-            if (submitButton) {
-                submitButton.disabled = true;
-                submitButton.textContent = 'Enviando...';
-            }
-
-            const plan = document.getElementById('reserva-plan').value;
-            const categoria = document.getElementById('reserva-categoria').value;
-            const transporte = document.getElementById('reserva-transporte').value;
-            const fecha = document.getElementById('reserva-fecha').value;
-            const adultos = Number(document.getElementById('reserva-adultos').value);
-            const ninos = Number(document.getElementById('reserva-ninos').value);
-            const nombre = document.getElementById('reserva-nombre').value;
-            const whatsapp = document.getElementById('reserva-whatsapp').value;
-            const email = document.getElementById('reserva-email').value;
-            const pago = document.getElementById('reserva-pago').value;
-            const comentarios = document.getElementById('reserva-comentarios').value;
-
-            const payload = {
-                plan,
-                category: categoria,
-                transportation: transporte,
-                date: fecha,
-                adults,
-                children: ninos,
-                name: nombre,
-                whatsapp,
-                email,
-                paymentMethod: pago,
-                comments: comentarios
-            };
-
-            try {
-                const response = await fetch(RESERVATION_API_URL, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify(payload)
-                });
-
-                const data = await response.json();
-                if (!response.ok) {
-                    throw new Error(data.error || 'No se pudo procesar la reserva.');
-                }
-
-                alert(data.message || 'Tu solicitud ha sido enviada. Nuestro equipo te contactará pronto.');
-
-                const followUpMessage = `Hola Quindío Travel, ya envié mi solicitud de reserva inteligente. Mi ID de reserva es ${data.reservationId}. Por favor contáctenme cuando confirmen la disponibilidad.`;
-                const whatsappUrl = `https://wa.me/573174426044?text=${encodeURIComponent(followUpMessage)}`;
-                window.open(whatsappUrl, '_blank');
-            } catch (error) {
-                console.error('Reservation submit error:', error);
-                alert('No se pudo enviar la reserva. Por favor intenta nuevamente o contáctanos por WhatsApp.');
-
-                const fallbackMessage = `Hola Quindío Travel, necesito reservar un plan turístico y tuve un problema técnico en el sitio. Por favor contáctenme.`;
-                const whatsappUrl = `https://wa.me/573174426044?text=${encodeURIComponent(fallbackMessage)}`;
-                window.open(whatsappUrl, '_blank');
-            } finally {
-                if (submitButton) {
-                    submitButton.disabled = false;
-                    submitButton.textContent = 'Enviar a WhatsApp';
-                }
-            }
-        }
-        // Funciones para el formulario multi-step
-        let currentStepForm = 1;
-        const totalStepsForm = 4;
-
-        function nextStep(step) {
-            // Validar paso actual antes de continuar
-            if (!validateStep(currentStepForm)) {
-                return;
-            }
-            // Ocultar paso actual
-            document.querySelector(`.form-step[data-step="${currentStepForm}"]`).style.display = 'none';
-            // Mostrar siguiente paso
-            currentStepForm = step;
-            document.querySelector(`.form-step[data-step="${currentStepForm}"]`).style.display = 'block';
-            // Actualizar barra de progreso
-            updateProgressBar();
-            // Si llegamos al paso 4, generar resumen
-            if (currentStepForm === 4) {
-                generateSummary();
-            }
-            // Si llegamos al paso 2, calcular precios
-            if (currentStepForm === 2) {
-                calculatePrice();
-            }
-        }
-        function prevStep(step) {
-            // Ocultar paso actual
-            document.querySelector(`.form-step[data-step="${currentStepForm}"]`).style.display = 'none';
-            // Mostrar paso anterior
-            currentStepForm = step;
-            document.querySelector(`.form-step[data-step="${currentStepForm}"]`).style.display = 'block';
-            // Actualizar barra de progreso
-            updateProgressBar();
-        }
-        function validateStep(step) {
-            if (step === 1) {
-                const plan = document.getElementById('reserva-plan').value;
-                const categoria = document.getElementById('reserva-categoria').value;
-                const transporte = document.getElementById('reserva-transporte').value;
-                if (!plan || !categoria || !transporte) {
-                    alert('Por favor completa todos los campos requeridos');
-                    return false;
-                }
-            }
-            if (step === 2) {
-                const fecha = document.getElementById('reserva-fecha').value;
-                const adultos = document.getElementById('reserva-adultos').value;
-                if (!fecha || !adultos) {
-                    alert('Por favor completa todos los campos requeridos');
-                    return false;
-                }
-            }
-            if (step === 3) {
-                const nombre = document.getElementById('reserva-nombre').value;
-                const whatsapp = document.getElementById('reserva-whatsapp').value;
-                const email = document.getElementById('reserva-email').value;
-                if (!nombre || !whatsapp || !email) {
-                    alert('Por favor completa todos los campos requeridos');
-                    return false;
-                }
-            }
-            return true;
-        }
-        function updateProgressBar() {
-            const progress = ((currentStepForm - 1) / (totalStepsForm - 1)) * 100;
-            document.querySelector('.progress-fill').style.width = `${progress}%`;
-            // Actualizar indicadores de pasos
-            document.querySelectorAll('.step').forEach((step, index) => {
-                const stepNumber = index + 1;
-                if (stepNumber <= currentStepForm) {
-                    step.classList.add('active');
-                } else {
-                    step.classList.remove('active');
-                }
-            });
-        }
-        function calculatePrice() {
-            const plan = document.getElementById('reserva-plan').value;
-            const categoria = document.getElementById('reserva-categoria').value;
-            const transporte = document.getElementById('reserva-transporte').value;
-            const fecha = document.getElementById('reserva-fecha').value;
-            const adultos = parseInt(document.getElementById('reserva-adultos').value) || 0;
-            const ninos = parseInt(document.getElementById('reserva-ninos').value) || 0;
-            const planKeyMap = {
-                'plan-1': 'plan1_2d1n',
-                'plan-2': 'plan2_3d2n',
-                'plan-3': 'plan3_4d3n',
-                'plan-4': 'plan4_4d3n',
-                'plan-5': 'plan5_4d3n',
-                'plan-6': 'plan6_5d4n'
-            };
-
-            // Fuente de verdad: tarifas.json
-            const tarifasOficialesFallback = {
-                plan1_2d1n: { 
-                    temporada_baja: { economica: 425000, intermedia: 442000, intermedia_vip: 590000, vip: 645000 },
-                    temporada_alta: { economica: 430000, intermedia: 450000, intermedia_vip: 962000, vip: 1295000 }
-                },
-                plan2_3d2n: { 
-                    temporada_baja: { economica: 562000, intermedia: 598000, intermedia_vip: 895000, vip: 1650000 },
-                    temporada_alta: { economica: 570000, intermedia: 613000, intermedia_vip: 1070000, vip: 2310000 }
-                },
-                plan3_4d3n: { 
-                    temporada_baja: { economica: 777000, intermedia: 835000, intermedia_vip: 1280000, vip: 2400000 },
-                    temporada_alta: { economica: 790000, intermedia: 860000, intermedia_vip: 1450000, vip: 3395000 }
-                },
-                plan4_4d3n: { 
-                    temporada_baja: { economica: 798000, intermedia: 860000, intermedia_vip: 1297000, vip: 2415000 },
-                    temporada_alta: { economica: 820000, intermedia: 880000, intermedia_vip: 1470000, vip: 3420000 }
-                },
-                plan5_4d3n: { 
-                    temporada_baja: { economica: 788000, intermedia: 845000, intermedia_vip: 1285000, vip: 2400000 },
-                    temporada_alta: { economica: 788000, intermedia: 870000, intermedia_vip: 1460000, vip: 3398000 }
-                },
-                plan6_5d4n: { 
-                    temporada_baja: { economica: 1008000, intermedia: 1090000, intermedia_vip: 1670000, vip: 3180000 },
-                    temporada_alta: { economica: 1070000, intermedia: 1170000, intermedia_vip: 1850000, vip: 4490000 }
-                }
-            };
-
-            // Determinar temporada basada en la fecha
-            function determinarTemporada(fechaStr) {
-                if (!fechaStr) return 'temporada_baja';
-                const fecha = new Date(fechaStr);
-                const mes = fecha.getMonth() + 1; // 1-12
-                const dia = fecha.getDate();
-                // Temporada alta: Semana Santa (marzo/abril), receso escolar (junio-julio), puentes, dic-ene
-                const esTemporadaAlta = 
-                    (mes === 3 && dia >= 15) || // Semana Santa aproximada
-                    (mes === 4 && dia <= 10) ||
-                    (mes >= 6 && mes <= 7) ||    // Receso escolar
-                    (mes === 12) ||              // Diciembre
-                    (mes === 1 && dia <= 10);   // Enero
-                return esTemporadaAlta ? 'temporada_alta' : 'temporada_baja';
-            }
-
-            const temporada = determinarTemporada(fecha);
-            const planKey = planKeyMap[plan];
-            // Obtener precio base de la fuente de verdad
-            let precioBase = null;
-            if (window.obtenerPrecioOficial) {
-                precioBase = obtenerPrecioOficial(planKey, categoria, temporada);
-            }
-            if (!precioBase) {
-                const fallback = tarifasOficialesFallback[planKey] || tarifasOficialesFallback.plan4_4d3n;
-                const preciosTemporada = fallback[temporada] || fallback.temporada_baja;
-                precioBase = preciosTemporada[categoria] || 798000;
-            }
-
-            const multiplicadoresTransporte = {
-                'sin_transporte': 1,
-                'radio_taxi': 1.8,
-                'placa_blanca': 2.0
-            };
-
-            const multiplicador = multiplicadoresTransporte[transporte] || 1;
-            const precioPersona = Math.round(precioBase * multiplicador);
-            // Niños pagan 70% del precio de adultos
-            const precioNino = Math.round(precioPersona * 0.7);
-            const totalAdultos = precioPersona * adultos;
-            const totalNinos = precioNino * ninos;
-            const totalEstimado = totalAdultos + totalNinos;
-            // Actualizar DOM
-            const temporadaElement = document.getElementById('temporada-aplicada');
-            if (temporadaElement) {
-                temporadaElement.textContent = temporada === 'temporada_alta' ? 'Temporada Alta' : 'Temporada Baja';
-                temporadaElement.style.color = temporada === 'temporada_alta' ? '#dc3545' : 'var(--verde-cafe)';
-            }
-            document.getElementById('precio-persona').textContent = formatCurrency(precioPersona);
-            document.getElementById('total-adultos').textContent = formatCurrency(totalAdultos);
-            document.getElementById('total-ninos').textContent = formatCurrency(totalNinos);
-            document.getElementById('total-estimado').textContent = formatCurrency(totalEstimado);
-        }
-        function formatCurrency(amount) {
-            return new Intl.NumberFormat('es-CO', {
-                style: 'currency',
-                currency: 'COP',
-                maximumFractionDigits: 0
-            }).format(amount);
-        }
-        function generateSummary() {
-            const planSelect = document.getElementById('reserva-plan');
-            const planNombre = planSelect.options[planSelect.selectedIndex].text;
-            const categoriaSelect = document.getElementById('reserva-categoria');
-            const categoriaNombre = categoriaSelect.options[categoriaSelect.selectedIndex].text;
-            const transporteSelect = document.getElementById('reserva-transporte');
-            const transporteNombre = transporteSelect.options[transporteSelect.selectedIndex].text;
-            const fecha = document.getElementById('reserva-fecha').value;
-            const adultos = document.getElementById('reserva-adultos').value;
-            const ninos = document.getElementById('reserva-ninos').value;
-            const nombre = document.getElementById('reserva-nombre').value;
-            const whatsapp = document.getElementById('reserva-whatsapp').value;
-            const email = document.getElementById('reserva-email').value;
-            const pago = document.getElementById('reserva-pago').value;
-            const comentarios = document.getElementById('reserva-comentarios').value;
-            const precioPersona = document.getElementById('precio-persona').textContent;
-            const totalEstimado = document.getElementById('total-estimado').textContent;
-            const resumenHTML = `
-                <div style="margin-bottom: 10px;">
-                    <strong>🎯 Plan:</strong> ${planNombre}
-                </div>
-                <div style="margin-bottom: 10px;">
-                    <strong>🏨 Categoría:</strong> ${categoriaNombre}
-                </div>
-                <div style="margin-bottom: 10px;">
-                    <strong>🚗 Transporte:</strong> ${transporteNombre}
-                </div>
-                <div style="margin-bottom: 10px;">
-                    <strong>📅 Fecha:</strong> ${fecha}
-                </div>
-                <div style="margin-bottom: 10px;">
-                    <strong>👥 Viajeros:</strong> ${adultos} adultos, ${ninos} niños
-                </div>
-                <div style="margin-bottom: 10px;">
-                    <strong>👤 Cliente:</strong> ${nombre}
-                </div>
-                <div style="margin-bottom: 10px;">
-                    <strong>📱 Contacto:</strong> ${whatsapp} | ${email}
-                </div>
-                <div style="margin-bottom: 10px;">
-                    <strong>💳 Pago:</strong> ${pago}
-                </div>
-                <div style="margin-bottom: 10px;">
-                    <strong>💰 Total:</strong> ${totalEstimado}
-                </div>
-                ${comentarios ? `<div style="margin-bottom: 0;"><strong>📝 Comentarios:</strong> ${comentarios}</div>` : ''}
-            `;
-            document.getElementById('resumen-detallado').innerHTML = resumenHTML;
-        }
-        // Event listeners para cálculo en tiempo real
-        document.addEventListener('DOMContentLoaded', function() {
-            const adultosInput = document.getElementById('reserva-adultos');
-            const ninosInput = document.getElementById('reserva-ninos');
-            const fechaInput = document.getElementById('reserva-fecha');
-            const planSelect = document.getElementById('reserva-plan');
-            const categoriaSelect = document.getElementById('reserva-categoria');
-            const transporteSelect = document.getElementById('reserva-transporte');
-            if (adultosInput) {
-                adultosInput.addEventListener('change', calculatePrice);
-                adultosInput.addEventListener('input', calculatePrice);
-            }
-            if (ninosInput) {
-                ninosInput.addEventListener('change', calculatePrice);
-                ninosInput.addEventListener('input', calculatePrice);
-            }
-
-            if (fechaInput) {
-                fechaInput.addEventListener('change', calculatePrice);
-                fechaInput.addEventListener('input', calculatePrice);
-            }
-
-            if (planSelect) {
-                planSelect.addEventListener('change', calculatePrice);
-            }
-
-            if (categoriaSelect) {
-                categoriaSelect.addEventListener('change', calculatePrice);
-            }
-
-            if (transporteSelect) {
-                transporteSelect.addEventListener('change', calculatePrice);
-            }
-
-            setupWhatsAppCTAs();
-            setupStepNavigation();
-            setupSearchForm();
-            setupReservationForm();
-        });
-
-        // Función setupReservationForm - Manejo del formulario de reserva
-        function setupReservationForm() {
-            const reservaForm = document.getElementById('reserva-form');
-            if (reservaForm) {
-                reservaForm.addEventListener('submit', function(event) {
-                    event.preventDefault();
-                    const plan = document.getElementById('reserva-plan').value;
-                    const categoria = document.getElementById('reserva-categoria').value;
-                    const transporte = document.getElementById('reserva-transporte').value;
-                    const fecha = document.getElementById('reserva-fecha').value;
-                    const adultos = document.getElementById('reserva-adultos').value;
-                    const ninos = document.getElementById('reserva-ninos').value;
-                    const nombre = document.getElementById('reserva-nombre').value;
-                    const whatsapp = document.getElementById('reserva-whatsapp').value;
-                    const email = document.getElementById('reserva-email').value;
-                    const pago = document.getElementById('reserva-pago').value;
-                    const comentarios = document.getElementById('reserva-comentarios').value;
-                    const aceptarTerminos = document.getElementById('aceptar-terminos').checked;
-                    if (!aceptarTerminos) {
-                        alert('Por favor acepta los términos y condiciones para continuar.');
-                        return;
-                    }
-                    const planSelect = document.getElementById('reserva-plan');
-                    const planNombre = planSelect.options[planSelect.selectedIndex].text;
-                    const categoriaSelect = document.getElementById('reserva-categoria');
-                    const categoriaNombre = categoriaSelect.options[categoriaSelect.selectedIndex].text;
-                    const transporteSelect = document.getElementById('reserva-transporte');
-                    const transporteNombre = transporteSelect.options[transporteSelect.selectedIndex].text;
-                    const precioPersona = document.getElementById('precio-persona').textContent;
-                    const totalEstimado = document.getElementById('total-estimado').textContent;
-                    const mensaje = `Hola Quindío Travel 🌿, deseo confirmar una reserva:\n\n` +
-                        `👤 Nombre: ${nombre}\n` +
-                        `📱 WhatsApp: ${whatsapp}\n` +
-                        `📧 Email: ${email}\n\n` +
-                        `🎯 Plan: ${planNombre}\n` +
-                        `🏨 Categoría: ${categoriaNombre}\n` +
-                        `🚍 Transporte: ${transporteNombre}\n` +
-                        `📅 Fecha de viaje: ${fecha}\n` +
-                        `👥 Adultos: ${adultos}\n` +
-                        `👶 Niños: ${ninos}\n\n` +
-                        `💰 Precio por persona: ${precioPersona}\n` +
-                        `💰 Total estimado: ${totalEstimado}\n` +
-                        `💳 Método de pago preferido: ${pago}\n\n` +
-                        `${comentarios ? `📝 Comentarios: ${comentarios}\n` : ''}` +
-                        `Por favor confirmen disponibilidad y envíenme los detalles para el pago del 30% de confirmación.`;
-                    const whatsappUrl = `https://wa.me/573174426044?text=${encodeURIComponent(mensaje)}`;
-                    window.open(whatsappUrl, '_blank');
-                    alert('¡Gracias! Tu solicitud de reserva ha sido enviada a WhatsApp. Te contactaremos en menos de 2 horas hábiles.');
-                });
-            }
-        }
-
-        // Función setupStepNavigation - Manejo de navegación entre pasos del formulario
-        function setupStepNavigation() {
-            const nextButtons = document.querySelectorAll('[data-step-button="next"]');
-            const prevButtons = document.querySelectorAll('[data-step-button="prev"]');
-            nextButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    const targetStep = parseInt(this.getAttribute('data-target-step'));
-                    if (validateStep(currentStepForm)) {
-                        nextStep(targetStep);
-                    }
-                });
-            });
-            prevButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    const targetStep = parseInt(this.getAttribute('data-target-step'));
-                    prevStep(targetStep);
-                });
-            });
-        }
-
-        // Función setupSearchForm - Manejo del formulario de búsqueda
-        function setupSearchForm() {
-            const searchForm = document.getElementById('form-buscador');
-            if (searchForm) {
-                searchForm.addEventListener('submit', function(event) {
-                    event.preventDefault();
-                    manejarBusqueda();
-                });
-            }
-        }
-
         // Función setupWhatsAppCTAs - Manejo de botones de WhatsApp
         function setupWhatsAppCTAs() {
             const waButtons = document.querySelectorAll('.wa-cta-link');
@@ -4488,6 +4068,9 @@ main#main-content{padding-top:84px;}
                 });
             });
         }
+
+        // Registrar CTAs de WhatsApp con data-wa-message (sin depender del formulario legado)
+        document.addEventListener('DOMContentLoaded', setupWhatsAppCTAs);
 
         // Countdown Timer para Promoción
         function startCountdown() {
@@ -4551,7 +4134,7 @@ main#main-content{padding-top:84px;}
             <p><strong>Experiencia:</strong> Operador turístico local con conocimiento práctico del destino</p>
             <p><strong>Clientes:</strong> 5,000+ viajeros atendidos desde fundación</p>
             <p><strong>Ubicación:</strong> Cra 19 21N-79 Bloque 4 Apto 202, Armenia, Quindío, Colombia</p>
-            <p><strong>Contacto:</strong> +57-317-4426044 | gerencia@quindiotravel.net</p>
+            <p><strong>Contacto:</strong> +57-317-4426044 | quindiotravelot@gmail.com</p>
         </div>
         <div class="expertise-areas">
             <h3>Áreas de Expertise Verificable</h3>

@@ -21,7 +21,7 @@ class SchemaGenerator {
       "description": "Operador turístico certificado RNT 18152 especializado en turismo en el Eje Cafetero y Quindío, Colombia",
       "url": this.baseUrl,
       "telephone": "+573174426044",
-      "email": "gerencia@quindiotravel.net",
+      "email": "quindiotravelot@gmail.com",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Armenia, Quindío",

@@ -8,9 +8,15 @@
   </url>
   <url>
     <loc>https://quindiotravel.com.co/pago.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://quindiotravel.com.co/politica-tratamiento-datos.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
   <url>
     <loc>https://quindiotravel.com.co/blog.html</loc>

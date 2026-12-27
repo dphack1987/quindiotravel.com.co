@@ -198,7 +198,7 @@ class DonChuchoChat {
         } else if (lowerMessage.includes('cabalgata') || lowerMessage.includes('caballo')) {
             return '🤠 ¡Las cabalgatas son experiencia auténtica! Recorridos a caballo por paisajes cafeteros.\n\n✨ Rutas: Valles, cafetales, pueblos\n💡 Tips: Ropa cómoda, experiencia previa no necesaria\n\n¿Te animas a montar a caballo?';
         } else if (lowerMessage.includes('contacto') || lowerMessage.includes('whatsapp')) {
-            return '🤠 ¡Para atención personalizada, compadre! Contáctanos:\n\n📱 WhatsApp: +57 317 442 6044\n📧 Email: gerencia@quindiotravel.net\n🌐 Web: www.quindiotravel.com.co\n\nEstamos disponibles 24/7 para ayudarte a planear tu viaje al Eje Cafetero.';
+            return '🤠 ¡Para atención personalizada, compadre! Contáctanos:\n\n📱 WhatsApp: +57 317 442 6044\n📧 Email: quindiotravelot@gmail.com\n🌐 Web: www.quindiotravel.com.co\n\nEstamos disponibles 24/7 para ayudarte a planear tu viaje al Eje Cafetero.';
         } else if (lowerMessage.includes('reserva') || lowerMessage.includes('cotizar')) {
             return '🤠 ¡Perfecto, viajero! Para cotizar tu viaje necesito:\n\n👤 ¿Cuántas personas viajan?\n📅 ¿Cuándo quieres viajar?\n🎯 ¿Qué te interesa más? (café, naturaleza, pueblos, termales)\n💰 ¿Qué presupuesto tienes en mente?\n\nCuéntame estos detalles y te preparo una cotización especial con descuento.';
         } else if (lowerMessage.includes('hola') || lowerMessage.includes('buenos') || lowerMessage.includes('buenas')) {
