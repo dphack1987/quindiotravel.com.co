@@ -10,13 +10,13 @@
     <!-- End Google Tag Manager -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paga tu reserva por Nequi | Quindío Travel RNT 18152</title>
-    <meta name="description" content="Paga tu plan turístico en el Eje Cafetero por Nequi al 317 442 6044. Envía el comprobante por WhatsApp y recibe tu confirmación. Quindío Travel RNT 18152.">
+    <title>Reserva y paga tu plan en el Eje Cafetero | Quindío Travel RNT 18152</title>
+    <meta name="description" content="Calcula tu plan con tarifas oficiales, solicita tu reserva y recibe el enlace de pago oficial por Wompi o Nequi Negocios. Pago por Nequi al 317 442 6044. Quindío Travel RNT 18152.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://quindiotravel.com.co/pago.html">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Paga tu reserva | Quindío Travel">
-    <meta property="og:description" content="Nequi 317 442 6044 - comprobante por WhatsApp - confirmación de tu plan.">
+    <meta property="og:title" content="Reserva y paga tu plan | Quindío Travel">
+    <meta property="og:description" content="Tarifas oficiales, solicitud de reserva y pago en línea con Wompi o Nequi. RNT 18152.">
     <meta property="og:url" content="https://quindiotravel.com.co/pago.html">
     <link rel="stylesheet" href="styles.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -27,9 +27,64 @@
         .pago-header a.volver { color: var(--verde-cafe); font-weight: 700; text-decoration: none; }
         .pago-main { padding: 40px 0 70px; }
         .pago-main h1 { text-align: center; color: var(--verde-cafe); }
-        .pago-main .intro { text-align: center; max-width: 620px; margin: 0 auto; }
+        .pago-main .intro { text-align: center; max-width: 720px; margin: 0 auto 22px; }
         .pago-footer { padding: 28px 0; background: var(--texto-oscuro); color: var(--blanco); text-align: center; font-size: 0.95rem; }
         .pago-footer a { color: var(--blanco); font-weight: 700; }
+
+        .qt-booking-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 860px; margin: 0 auto 22px; padding: 0; list-style: none; }
+        .qt-booking-steps li { flex: 1 1 220px; padding: 12px 14px; border-radius: 12px; background: #f4f7f2; color: var(--texto-oscuro); font-size: 0.92rem; text-align: left; }
+        .qt-booking-steps strong { display: block; color: var(--verde-cafe); }
+
+        .qt-booking-card { max-width: 860px; margin: 24px auto; padding: 28px; border-radius: var(--radius-lg, 18px); background: var(--blanco); box-shadow: var(--shadow-md); text-align: left; }
+        .qt-booking-card h2 { margin-top: 0; color: var(--verde-cafe); }
+        .qt-booking-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+        .qt-booking-badges span { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; background: #eef5ea; color: #24512f; font-size: 0.82rem; font-weight: 700; }
+
+        .qt-booking-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .qt-booking-field { display: flex; flex-direction: column; gap: 6px; }
+        .qt-booking-field.full { grid-column: 1 / -1; }
+        .qt-booking-field label { font-weight: 700; color: var(--texto-oscuro); font-size: 0.94rem; }
+        .qt-booking-field input,
+        .qt-booking-field select,
+        .qt-booking-field textarea { width: 100%; box-sizing: border-box; padding: 11px 12px; border: 1px solid #cfd8d1; border-radius: 10px; background: #fff; color: var(--texto-oscuro); font: inherit; }
+        .qt-booking-field input:focus,
+        .qt-booking-field select:focus,
+        .qt-booking-field textarea:focus { outline: 2px solid rgba(46, 90, 54, 0.28); border-color: var(--verde-cafe); }
+        .qt-booking-field textarea { min-height: 84px; resize: vertical; }
+        .qt-booking-help { margin: 0; font-size: 0.82rem; line-height: 1.45; color: #5b665f; }
+
+        .qt-booking-summary { margin: 20px 0; padding: 18px; border-radius: 14px; background: #f6f8f2; border: 1px solid #dfe8d8; }
+        .qt-booking-summary h3 { margin: 0 0 10px; color: var(--verde-cafe); font-size: 1.05rem; }
+        .qt-booking-total-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 6px; }
+        .qt-booking-total { font-size: 1.55rem; font-weight: 800; color: var(--verde-cafe); }
+        .qt-booking-summary p { margin: 6px 0 0; font-size: 0.9rem; line-height: 1.5; }
+
+        .qt-booking-consent { display: flex; align-items: flex-start; gap: 10px; margin: 16px 0; font-size: 0.9rem; line-height: 1.5; }
+        .qt-booking-consent input { width: 18px; height: 18px; margin-top: 2px; flex: 0 0 auto; }
+        .qt-booking-error { margin: 14px 0; padding: 12px 14px; border-radius: 10px; background: #fdecea; border: 1px solid #f5c2bd; color: #8a1f17; font-size: 0.92rem; }
+        .qt-booking-submit { width: 100%; border: 0; cursor: pointer; padding: 15px 20px; border-radius: 12px; background: var(--whatsapp-verde, #25d366); color: #fff; font-size: 1.02rem; font-weight: 800; }
+        .qt-booking-submit:hover { filter: brightness(0.94); }
+        .qt-booking-disclaimer { margin: 12px 0 0; font-size: 0.82rem; line-height: 1.5; color: #5b665f; }
+
+        .qt-booking-success { padding: 24px; border-radius: 16px; background: #f0f8ec; border: 1px solid #b9d8ab; }
+        .qt-booking-success h3 { margin: 0 0 8px; color: var(--verde-cafe); }
+        .qt-booking-success .qt-booking-ref { display: inline-block; margin: 8px 0 12px; padding: 8px 12px; border-radius: 8px; background: #fff; border: 1px dashed #7aa56a; font-weight: 800; letter-spacing: 0.5px; color: var(--verde-cafe); }
+        .qt-booking-success-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+        .qt-booking-success-actions a,
+        .qt-booking-success-actions button { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px; border: 0; cursor: pointer; font-weight: 700; text-decoration: none; }
+        .qt-booking-success-actions .qt-booking-wa { background: var(--whatsapp-verde, #25d366); color: #fff; }
+        .qt-booking-success-actions .qt-booking-edit { background: #fff; color: var(--verde-cafe); border: 1px solid #b9d8ab; }
+
+        .qt-pay-subtitle { text-align: center; margin: 32px auto 4px; color: var(--verde-cafe); font-size: 1.4rem; }
+        .qt-pay-subintro { text-align: center; max-width: 680px; margin: 0 auto; }
+        .qt-copy-btn { display: inline-flex; align-items: center; gap: 8px; margin: 6px 0 8px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--verde-cafe); background: #fff; color: var(--verde-cafe); font: inherit; font-weight: 700; cursor: pointer; }
+        .qt-pay-note a { color: var(--verde-cafe); font-weight: 700; }
+
+        @media (max-width: 700px) {
+            .pago-main { padding: 26px 0 56px; }
+            .qt-booking-card { padding: 18px; margin-left: 12px; margin-right: 12px; }
+            .qt-booking-grid { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
@@ -46,15 +101,124 @@
 
     <main class="pago-main">
         <div class="container">
-            <h1>Paga tu reserva</h1>
-            <p class="intro">Reserva tu plan en el Eje Cafetero con Nequi. Confirmamos tu cupo al recibir el comprobante.</p>
+            <h1>Reserva y paga tu plan en el Eje Cafetero</h1>
+            <p class="intro">Calcula tu plan con tarifas oficiales, registra tu solicitud y recibe el enlace de pago oficial por Wompi o Nequi Negocios. También puedes pagar por Nequi cuando un asesor confirme la disponibilidad.</p>
+
+            <ol class="qt-booking-steps" aria-label="Pasos para reservar y pagar">
+                <li><strong>1. Calcula tu plan</strong>Elige plan, fecha, alojamiento y ocupación.</li>
+                <li><strong>2. Confirmamos disponibilidad</strong>Un asesor revisa tu solicitud por WhatsApp.</li>
+                <li><strong>3. Pagas en línea</strong>Recibes el enlace oficial o pagas por Nequi.</li>
+            </ol>
+
+            <section class="qt-booking-card" aria-labelledby="booking-title">
+                <h2 id="booking-title">Solicita tu reserva</h2>
+                <div class="qt-booking-badges" aria-label="Información de confianza">
+                    <span><i class="fas fa-check-circle" aria-hidden="true"></i> Tarifas oficiales 2026</span>
+                    <span><i class="fas fa-shield-halved" aria-hidden="true"></i> RNT 18152</span>
+                    <span><i class="fas fa-lock" aria-hidden="true"></i> Sin cobro en este paso</span>
+                </div>
+
+                <form id="reserva-online-form" novalidate>
+                    <div class="qt-booking-grid">
+                        <div class="qt-booking-field full">
+                            <label for="booking-plan">Plan o promoción</label>
+                            <select id="booking-plan" name="plan" required>
+                                <option value="">Cargando planes...</option>
+                            </select>
+                            <p class="qt-booking-help">Los planes regulares se calculan con la tarifa base publicada de categoría Económica. Otras categorías, niños o grupos de más de 4 personas se cotizan por WhatsApp.</p>
+                        </div>
+
+                        <div class="qt-booking-field">
+                            <label for="booking-date">Fecha de inicio del viaje</label>
+                            <input type="date" id="booking-date" name="fecha" required>
+                            <p class="qt-booking-help" id="booking-date-help">Elige tu fecha de inicio.</p>
+                        </div>
+
+                        <div class="qt-booking-field" id="booking-hotel-wrap" hidden>
+                            <label for="booking-hotel">Alojamiento</label>
+                            <select id="booking-hotel" name="hotel"></select>
+                            <p class="qt-booking-help" id="booking-hotel-help"></p>
+                        </div>
+
+                        <div class="qt-booking-field">
+                            <label for="booking-occupancy">Ocupación</label>
+                            <select id="booking-occupancy" name="ocupacion" required>
+                                <option value="doble">Doble (2 personas)</option>
+                                <option value="triple">Triple (3 personas)</option>
+                                <option value="cuadruple">Cuádruple (4 personas)</option>
+                            </select>
+                            <p class="qt-booking-help">Los valores son por persona según la ocupación elegida.</p>
+                        </div>
+
+                        <div class="qt-booking-field">
+                            <label for="booking-name">Nombre completo</label>
+                            <input type="text" id="booking-name" name="nombre" autocomplete="name" maxlength="90" required>
+                        </div>
+
+                        <div class="qt-booking-field">
+                            <label for="booking-whatsapp">WhatsApp de contacto</label>
+                            <input type="tel" id="booking-whatsapp" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="Ej: 317 000 0000" maxlength="25" required>
+                        </div>
+
+                        <div class="qt-booking-field full">
+                            <label for="booking-email">Correo electrónico</label>
+                            <input type="email" id="booking-email" name="email" autocomplete="email" maxlength="120" required>
+                        </div>
+
+                        <div class="qt-booking-field full">
+                            <label for="booking-comments">Comentarios (opcional)</label>
+                            <textarea id="booking-comments" name="comentarios" maxlength="500" placeholder="Ej: viajamos con niños, prefiero salida desde Pereira, necesito una habitación en particular..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="qt-booking-summary" aria-live="polite">
+                        <h3>Resumen de tu solicitud</h3>
+                        <div class="qt-booking-total-row">
+                            <span>Valor estimado por persona: <strong id="sum-per-person">-</strong></span>
+                            <span>Total estimado: <strong class="qt-booking-total" id="sum-total">-</strong></span>
+                        </div>
+                        <p id="sum-detail">Selecciona un plan para ver el valor estimado.</p>
+                        <p id="sum-note">No se realiza ningún cobro en este paso.</p>
+                    </div>
+
+                    <label class="qt-booking-consent" for="booking-consent">
+                        <input type="checkbox" id="booking-consent" name="consentimiento" required>
+                        <span>Autorizo el tratamiento de mis datos personales para gestionar esta solicitud de reserva, conforme a la Ley 1581 de 2012. Puedo solicitar la política de tratamiento de datos por WhatsApp.</span>
+                    </label>
+
+                    <div id="booking-error" class="qt-booking-error" role="alert" hidden></div>
+
+                    <button type="submit" class="qt-booking-submit" id="booking-submit">
+                        Solicitar reserva y continuar por WhatsApp
+                    </button>
+                    <p class="qt-booking-disclaimer">Al enviar la solicitud no se realiza ningún cobro ni se confirma automáticamente la reserva. El valor es estimado y queda sujeto a disponibilidad. Cuando un asesor confirme, recibirás el enlace de pago oficial (Wompi / Nequi Negocios) o podrás pagar por Nequi.</p>
+                </form>
+
+                <div id="booking-success" class="qt-booking-success" hidden>
+                    <h3>Solicitud registrada</h3>
+                    <p>Guarda tu referencia y envía el mensaje por WhatsApp para que un asesor confirme disponibilidad y te comparta el enlace de pago.</p>
+                    <span class="qt-booking-ref" id="booking-ref"></span>
+                    <p id="booking-success-summary"></p>
+                    <div class="qt-booking-success-actions">
+                        <a class="qt-booking-wa" id="booking-wa-link" href="https://wa.me/573174426044" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Enviar solicitud por WhatsApp</a>
+                        <button type="button" class="qt-booking-edit" id="booking-edit">Editar solicitud</button>
+                    </div>
+                    <p class="qt-booking-disclaimer">No se ha realizado ningún cobro. La reserva queda confirmada únicamente cuando el asesor valide disponibilidad y recibas tu confirmación y enlace de pago.</p>
+                </div>
+            </section>
+
+            <h2 class="qt-pay-subtitle" id="pago">¿Ya confirmaste tu reserva? Paga aquí</h2>
+            <p class="qt-pay-subintro">Si un asesor ya te confirmó disponibilidad, usa Nequi o solicita el enlace de pago oficial. Nunca compartas datos de tarjeta por WhatsApp.</p>
 
             <section class="qt-pay-card" aria-labelledby="nequi-title">
                 <h2 id="nequi-title"><i class="fas fa-mobile-alt" aria-hidden="true"></i> Nequi</h2>
                 <span class="qt-pay-number">317 442 6044</span>
+                <div>
+                    <button type="button" class="qt-copy-btn" id="copy-nequi"><i class="far fa-copy" aria-hidden="true"></i> Copiar número Nequi</button>
+                </div>
                 <ol class="qt-pay-steps">
-                    <li>Transfiere el valor de tu plan por Nequi a este número.</li>
-                    <li>Envía el comprobante por WhatsApp indicando el plan y la fecha.</li>
+                    <li>Transfiere el valor confirmado de tu plan por Nequi a este número.</li>
+                    <li>Envía el comprobante por WhatsApp indicando tu referencia, plan y fecha.</li>
                     <li>Recibirás la confirmación de tu reserva y tu voucher.</li>
                 </ol>
                 <div class="qt-pay-actions">
@@ -66,10 +230,11 @@
 
             <section class="qt-pay-card" aria-labelledby="otros-title">
                 <h2 id="otros-title"><i class="fas fa-credit-card" aria-hidden="true"></i> Otros medios</h2>
-                <p>¿Necesitas pagar con tarjeta, PSE u otro banco? Escríbenos y te enviamos el link de pago oficial (Wompi / Nequi Negocios).</p>
+                <p>¿Prefieres pagar con tarjeta, PSE u otro banco? Solicita el enlace de pago oficial de Wompi o Nequi Negocios.</p>
                 <div class="qt-pay-actions">
-                    <a class="qt-pay-wa" href="https://wa.me/573174426044?text=Hola%20Quind%C3%ADo%20Travel,%20quiero%20pagar%20mi%20reserva%20con%20otro%20medio" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Solicitar link de pago</a>
+                    <a class="qt-pay-wa" id="booking-alt-pay" href="https://wa.me/573174426044?text=Hola%20Quind%C3%ADo%20Travel,%20quiero%20solicitar%20el%20enlace%20de%20pago%20oficial%20para%20mi%20reserva" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Solicitar enlace de pago</a>
                 </div>
+                <p class="qt-pay-note">El enlace de pago se comparte después de confirmar disponibilidad y condiciones de la reserva. Verifica siempre que el enlace corresponda a Wompi o Nequi Negocios antes de pagar.</p>
             </section>
         </div>
     </main>
@@ -77,13 +242,19 @@
     <footer class="pago-footer">
         <p>Quindío Travel · RNT 18152 · Armenia, Quindío · <a href="tel:+573174426044">+57 317 442 6044</a> · <a href="https://wa.me/573174426044" target="_blank" rel="noopener">WhatsApp</a></p>
     </footer>
+    <script src="assets/js/planes-data.js" defer></script>
     <script src="assets/js/wa-track.js" defer></script>
+    <script src="assets/js/qt-booking.js" defer></script>
 
     <!-- Barra sticky de contacto movil (solo visible en movil) -->
     <nav class="qt-sticky-cta" aria-label="Acciones rapidas de contacto">
-        <a href="pago.html" class="qt-sticky-pay"><i class="fas fa-credit-card" aria-hidden="true"></i> Pagar</a>
+        <a href="pago.html" class="qt-sticky-pay"><i class="fas fa-credit-card" aria-hidden="true"></i> Reservar</a>
         <a href="https://wa.me/573174426044?text=Hola%20Quind%C3%ADo%20Travel,%20quiero%20reservar" target="_blank" rel="noopener" class="qt-sticky-wa"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
         <a href="tel:+573174426044" class="qt-sticky-call"><i class="fas fa-phone" aria-hidden="true"></i> Llamar</a>
     </nav>
+
+    <!-- Analitica Quindio Travel: dataLayer + GA4 directo si hay ID configurado -->
+    <script src="assets/js/analytics-config.js" defer></script>
+    <script src="assets/js/qt-analytics.js" defer></script>
 </body>
 </html>
